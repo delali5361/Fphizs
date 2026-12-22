@@ -1,0 +1,751 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verdant Atelier — Product Catalogue &amp; Filtering</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bb68c5e89676a081===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-green': '#046A38',
+        'pure-white': '#FFFFFF',
+        'soft-ivory': '#F9F7F2',
+        'dark-charcoal': '#1C1E1D',
+        'subtle-gold': '#C5A059',
+        'primary': '#046A38',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E9F4E7',
+        'on-primary-container': '#00210D',
+        'secondary': '#775A19',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEFD7',
+        'on-secondary-container': '#261900',
+        'accent': '#C5A059',
+        'on-accent': '#1C1E1D',
+        'surface': '#FFFFFF',
+        'on-surface': '#1C1E1D',
+        'surface-container-low': '#F9F7F2',
+        'surface-container': '#F1F1EF',
+        'surface-container-high': '#E2E3E0',
+        'on-surface-variant': '#454746',
+        'outline': '#767776',
+        'outline-variant': '#E2E3E0',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#046A38',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Alata"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Alata"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.015em', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.01em', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.01em', fontWeight: '500' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.005em', fontWeight: '500' }],
+        'headline-md': ['26px', { lineHeight: '32px', fontWeight: '500' }],
+        'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.08em', fontWeight: '400' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '0.1em', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '20px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '420ms',
+        'surface-exit': '240ms',
+        'garment-hover': '500ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'garment-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+        'garment-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,400..700;1,5..1200,400..600&amp;family=Alata&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-screen flex flex-col">
+    <!-- Sticky Editorial Header (Shell Parity with Homepage) -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1440px] mx-auto px-gutter-md lg:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <!-- Brand Logo -->
+        <a href="../maison-homepage/MaisonHomepage.html" class="flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-primary">
+            <path d="M12 2L20 12L12 22L4 12L12 2Z" stroke="currentColor" stroke-width="1.5"></path>
+            <path d="M12 6.5L16.5 12L12 17.5L7.5 12L12 6.5Z" fill="currentColor"></path>
+          </svg>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm tracking-wide text-on-surface uppercase">Verdant Atelier</span>
+        </a>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-gutter-lg">
+          <a href="../maison-homepage/MaisonHomepage.html" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface hover:text-primary transition-colors duration-state-change">Home</a>
+          <a href="#catalogue-top" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-primary border-b border-primary pb-0.5">Shop</a>
+          <a href="#catalogue-top" onclick="quickFilterDept(&#39;Dresses&#39;)" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface hover:text-primary transition-colors duration-state-change">Dresses</a>
+          <a href="#catalogue-top" onclick="quickFilterDept(&#39;Shoes&#39;)" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface hover:text-primary transition-colors duration-state-change">Shoes</a>
+          <a href="#catalogue-top" onclick="quickFilterDept(&#39;Watches&#39;)" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface hover:text-primary transition-colors duration-state-change">Watches</a>
+          <a href="#catalogue-top" onclick="quickFilterDept(&#39;Bags&#39;)" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface hover:text-primary transition-colors duration-state-change">Bags</a>
+          <a href="#catalogue-top" onclick="quickFilterDept(&#39;Accessories&#39;)" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface hover:text-primary transition-colors duration-state-change">Accessories</a>
+        </nav>
+
+        <!-- Utility Actions -->
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="toggleSearchBar()" aria-label="Search boutique" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-10 h-10 bg-surface text-on-surface border border-transparent hover:border-outline-variant rounded-full transition-colors duration-state-change hover:text-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+          </button>
+
+          <button type="button" onclick="showToast(&#39;Wishlist updated — &#39; + wishlist.length + &#39; saved pieces&#39;)" aria-label="Wishlist" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="relative inline-flex items-center justify-center w-10 h-10 bg-surface text-on-surface border border-transparent hover:border-outline-variant rounded-full transition-colors duration-state-change hover:text-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+            <span id="wishlist-count" class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-5 h-5 px-1 bg-accent text-on-accent rounded-full font-mono text-mono-sm tabular-nums">2</span>
+          </button>
+
+          <button type="button" onclick="openCartDrawer()" aria-label="Shopping cart" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="relative inline-flex items-center justify-center w-10 h-10 bg-surface text-on-surface border border-transparent hover:border-outline-variant rounded-full transition-colors duration-state-change hover:text-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+            <span id="cart-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-5 h-5 px-1 bg-primary text-on-primary rounded-full font-mono text-mono-sm tabular-nums">1</span>
+          </button>
+
+          <button type="button" onclick="showToast(&#39;Client Account &amp; Order Tracking&#39;)" aria-label="Customer account" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="hidden sm:inline-flex items-center justify-center w-10 h-10 bg-surface text-on-surface border border-transparent hover:border-outline-variant rounded-full transition-colors duration-state-change hover:text-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Expandable Search Bar -->
+      <div id="search-panel" hidden class="border-t border-outline-variant bg-surface-container-low">
+        <div class="max-w-[1440px] mx-auto px-gutter-md lg:px-page-margin py-gutter-md flex items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">search</span>
+          <input id="header-search-input" type="search" placeholder="Search silk gowns, Swiss timepieces, leather bags..." oninput="syncSearch(this.value)" class="w-full bg-transparent border-0 focus:ring-0 font-body text-body-md text-on-surface placeholder:text-on-surface-variant">
+          <button type="button" onclick="toggleSearchBar()" class="font-label text-label-md uppercase text-on-surface-variant hover:text-on-surface">Close</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="catalogue-top" class="flex-1">
+      <!-- Editorial Catalogue Header -->
+      <section class="bg-surface-container-low border-b border-outline-variant py-section-md">
+        <div class="max-w-[1440px] mx-auto px-gutter-md lg:px-page-margin flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+          <div>
+            <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs font-label text-label-md uppercase text-on-surface-variant mb-gutter-sm">
+              <a href="../maison-homepage/MaisonHomepage.html" class="hover:text-primary">Home</a>
+              <span>/</span>
+              <span class="text-primary">Shop All</span>
+            </nav>
+            <h1 data-design-text-token="display-md" class="font-headline text-display-md-mobile lg:text-display-md text-on-surface">
+              The Boutique Catalogue
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs max-w-prose">
+              Explore couture dresses, artisanal footwear, Swiss-inspired timepieces, structured leather handbags, and silk accessories.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-gutter-md">
+            <span id="results-count" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">12 Pieces</span>
+            <button type="button" onclick="toggleMobileFilters()" class="lg:hidden inline-flex items-center gap-gutter-xs px-4 py-2.5 bg-surface border border-outline-variant font-label text-label-md uppercase tracking-widest text-on-surface">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+              <span>Filters</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Catalogue Workspace: Filter Sidebar + Product Grid -->
+      <section class="bg-surface py-section-md border-b border-outline-variant">
+        <div class="max-w-[1440px] mx-auto px-gutter-md lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left Filter Sidebar -->
+          <aside id="filter-sidebar" class="hidden lg:block lg:col-span-3 bg-surface-container-low border border-outline-variant p-gutter-lg">
+            <div class="flex items-center justify-between pb-gutter-md mb-gutter-md border-b border-outline-variant">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Refine</h2>
+              <button type="button" onclick="resetFilters()" class="font-label text-label-md uppercase text-primary hover:underline">Reset All</button>
+            </div>
+
+            <!-- Search Input -->
+            <div class="mb-gutter-lg">
+              <label for="sidebar-search" class="font-label text-label-md uppercase text-on-surface-variant block mb-gutter-xs">Keyword</label>
+              <input id="sidebar-search" type="search" placeholder="e.g. Emerald, Silk, Watch" oninput="syncSearch(this.value)" class="w-full bg-surface border border-outline-variant px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+            </div>
+
+            <!-- Department Checkboxes -->
+            <div class="mb-gutter-lg pb-gutter-lg border-b border-outline-variant">
+              <h3 class="font-label text-label-md uppercase text-on-surface-variant mb-gutter-sm">Department</h3>
+              <div class="flex flex-col gap-gutter-sm">
+                <label class="flex items-center gap-gutter-sm cursor-pointer">
+                  <input type="checkbox" value="Dresses" onchange="applyFilters()" class="dept-check text-primary border-outline-variant focus:ring-primary">
+                  <span class="font-body text-body-md text-on-surface">Dresses &amp; Clothing</span>
+                </label>
+                <label class="flex items-center gap-gutter-sm cursor-pointer">
+                  <input type="checkbox" value="Shoes" onchange="applyFilters()" class="dept-check text-primary border-outline-variant focus:ring-primary">
+                  <span class="font-body text-body-md text-on-surface">Shoes</span>
+                </label>
+                <label class="flex items-center gap-gutter-sm cursor-pointer">
+                  <input type="checkbox" value="Watches" onchange="applyFilters()" class="dept-check text-primary border-outline-variant focus:ring-primary">
+                  <span class="font-body text-body-md text-on-surface">Watches</span>
+                </label>
+                <label class="flex items-center gap-gutter-sm cursor-pointer">
+                  <input type="checkbox" value="Bags" onchange="applyFilters()" class="dept-check text-primary border-outline-variant focus:ring-primary">
+                  <span class="font-body text-body-md text-on-surface">Handbags</span>
+                </label>
+                <label class="flex items-center gap-gutter-sm cursor-pointer">
+                  <input type="checkbox" value="Accessories" onchange="applyFilters()" class="dept-check text-primary border-outline-variant focus:ring-primary">
+                  <span class="font-body text-body-md text-on-surface">Accessories</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Price Filter -->
+            <div class="mb-gutter-lg pb-gutter-lg border-b border-outline-variant">
+              <h3 class="font-label text-label-md uppercase text-on-surface-variant mb-gutter-sm">Price Range</h3>
+              <div class="flex flex-col gap-gutter-sm">
+                <label class="flex items-center gap-gutter-sm cursor-pointer">
+                  <input type="radio" name="price-range" value="all" checked onchange="applyFilters()" class="text-primary border-outline-variant focus:ring-primary">
+                  <span class="font-body text-body-md text-on-surface">All Prices</span>
+                </label>
+                <label class="flex items-center gap-gutter-sm cursor-pointer">
+                  <input type="radio" name="price-range" value="under3000" onchange="applyFilters()" class="text-primary border-outline-variant focus:ring-primary">
+                  <span class="font-body text-body-md text-on-surface">Under GH₵ 3,000</span>
+                </label>
+                <label class="flex items-center gap-gutter-sm cursor-pointer">
+                  <input type="radio" name="price-range" value="3000to6000" onchange="applyFilters()" class="text-primary border-outline-variant focus:ring-primary">
+                  <span class="font-body text-body-md text-on-surface">GH₵ 3,000 – 6,000</span>
+                </label>
+                <label class="flex items-center gap-gutter-sm cursor-pointer">
+                  <input type="radio" name="price-range" value="over6000" onchange="applyFilters()" class="text-primary border-outline-variant focus:ring-primary">
+                  <span class="font-body text-body-md text-on-surface">Above GH₵ 6,000</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Availability & Curation -->
+            <div class="flex flex-col gap-gutter-sm">
+              <h3 class="font-label text-label-md uppercase text-on-surface-variant mb-gutter-xs">Curation</h3>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input id="filter-instock" type="checkbox" onchange="applyFilters()" class="text-primary border-outline-variant focus:ring-primary">
+                <span class="font-body text-body-md text-on-surface">In Stock Only</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input id="filter-new" type="checkbox" onchange="applyFilters()" class="text-primary border-outline-variant focus:ring-primary">
+                <span class="font-body text-body-md text-on-surface">New Arrivals</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input id="filter-featured" type="checkbox" onchange="applyFilters()" class="text-primary border-outline-variant focus:ring-primary">
+                <span class="font-body text-body-md text-on-surface">Featured Salon</span>
+              </label>
+            </div>
+          </aside>
+
+          <!-- Right Grid & Sort Toolbar -->
+          <div class="lg:col-span-9 flex flex-col gap-gutter-lg">
+            <!-- Sort & Active Chips Bar -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant">
+              <div id="active-filter-chips" class="flex flex-wrap items-center gap-gutter-xs">
+                <span class="px-3 py-1 bg-primary-container text-on-primary-container font-label text-label-md uppercase tracking-widest">All Departments</span>
+              </div>
+
+              <div class="flex items-center gap-gutter-sm">
+                <label for="sort-select" class="font-label text-label-md uppercase text-on-surface-variant whitespace-nowrap">Sort By</label>
+                <select id="sort-select" onchange="applyFilters()" class="bg-surface border border-outline-variant px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                  <option value="featured">Featured</option>
+                  <option value="popular">Popularity</option>
+                  <option value="newest">Newest Arrivals</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="catalogue-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-gutter-xl items-stretch">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" hidden class="bg-surface-container-low border border-outline-variant p-section-md text-center">
+              <p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface mb-gutter-xs">No matching pieces found</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mb-gutter-md">Try clearing a filter or exploring another department.</p>
+              <button type="button" onclick="resetFilters()" class="px-6 py-2.5 bg-primary text-on-primary font-label text-label-md uppercase tracking-widest">Reset Filters</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recently Viewed Strip -->
+      <section class="bg-surface-container-low py-section-md border-b border-outline-variant">
+        <div class="max-w-[1440px] mx-auto px-gutter-md lg:px-page-margin">
+          <div class="flex items-center justify-between mb-gutter-lg">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Recently Viewed</h2>
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">Your Private Edit</span>
+          </div>
+          <div id="recently-viewed-grid" class="grid grid-cols-2 md:grid-cols-4 gap-gutter-lg">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Luxury Boutique Footer (Shell Parity with Homepage) -->
+    <footer class="bg-on-surface text-surface py-section-md">
+      <div class="max-w-[1440px] mx-auto px-gutter-md lg:px-page-margin">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-on-surface-variant">
+          <div class="md:col-span-4 flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-accent">
+                <path d="M12 2L20 12L12 22L4 12L12 2Z" stroke="currentColor" stroke-width="1.5"></path>
+              </svg>
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm uppercase tracking-wide text-surface">Verdant Atelier</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-surface-container-high max-w-sm">
+              Contemporary luxury fashion house in Accra &amp; Paris. Private client appointments, bespoke tailoring, and nationwide express delivery.
+            </p>
+            <a href="https://wa.me/233240004820" target="_blank" rel="noopener" class="inline-flex items-center gap-gutter-sm self-start px-5 py-2.5 bg-primary text-on-primary font-label text-label-md uppercase tracking-widest hover:opacity-90">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+              <span>WhatsApp Concierge</span>
+            </a>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-accent mb-gutter-xs">Collections</h3>
+            <a href="../maison-homepage/MaisonHomepage.html#showroom" class="font-body text-body-md text-surface-container-high hover:text-surface">3D Dress Salon</a>
+            <a href="#catalogue-top" onclick="quickFilterDept(&#39;Dresses&#39;)" class="font-body text-body-md text-surface-container-high hover:text-surface">Dresses &amp; Couture</a>
+            <a href="#catalogue-top" onclick="quickFilterDept(&#39;Shoes&#39;)" class="font-body text-body-md text-surface-container-high hover:text-surface">Artisanal Footwear</a>
+            <a href="#catalogue-top" onclick="quickFilterDept(&#39;Watches&#39;)" class="font-body text-body-md text-surface-container-high hover:text-surface">Swiss Timepieces</a>
+            <a href="#catalogue-top" onclick="quickFilterDept(&#39;Bags&#39;)" class="font-body text-body-md text-surface-container-high hover:text-surface">Structured Handbags</a>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-accent mb-gutter-xs">Client Services</h3>
+            <p class="font-body text-body-md text-surface-container-high">Paystack &amp; Mobile Money Accepted</p>
+            <p class="font-body text-body-md text-surface-container-high">+233 24 000 4820</p>
+            <p class="font-body text-body-md text-surface-container-high">concierge@verdantatelier.com</p>
+            <p class="font-body text-body-md text-surface-container-high">Osu Oxford Street, Accra</p>
+          </div>
+
+          <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-accent mb-gutter-xs">Follow</h3>
+            <a href="#catalogue-top" class="font-body text-body-md text-surface-container-high hover:text-surface">Instagram</a>
+            <a href="#catalogue-top" class="font-body text-body-md text-surface-container-high hover:text-surface">TikTok</a>
+            <a href="#catalogue-top" class="font-body text-body-md text-surface-container-high hover:text-surface">Facebook</a>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md text-surface-container-high">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm">© 2026 Verdant Atelier. All rights reserved.</p>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm">Privacy • Terms • Returns Policy</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Product Quick-View Modal -->
+  <dialog id="quick-view-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="qv-title" class="bg-surface text-on-surface border border-outline-variant p-0 max-w-2xl w-full shadow-2xl backdrop:bg-on-surface/50">
+    <div class="grid grid-cols-1 md:grid-cols-2">
+      <div class="aspect-[3/4] bg-surface-container-low">
+        <img id="qv-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCjqBtqBAmEzY_mjTlM_kPNKMjl8iEsqifpMeI07k0S3jxk1MJXNtRILirsHT8IV0qP4IvPMYH8h7mzAQ4d4w1tdAeKWqd78pfKbut2aCdpzvtYQrWNa8EMU2WPqX1oM_cvQ2EwWF87FAEZ5aaAQuvhtOTssxD-ucmbW4OcHof-n-SpkEdhXZp1gsxZIXQyB2O2Mv_CFymsxNk7-GCN-z0mqAqJqv8BbZxHBRL6bFON-WST9W5G69LBs-WbEg" alt class="w-full h-full object-cover" data-stitch-original-src="e4b521d5dc95ee5e===../../images/dress_emerald_gown.jpg">
+      </div>
+      <div class="p-gutter-lg flex flex-col justify-between gap-gutter-md">
+        <div>
+          <div class="flex items-start justify-between gap-gutter-sm mb-gutter-sm">
+            <span id="qv-cat" class="font-label text-label-md uppercase text-primary">Dresses</span>
+            <button type="button" onclick="closeQuickView()" aria-label="Close quick view" class="p-1 text-on-surface-variant hover:text-on-surface">
+              <span class="material-symbols-outlined">close</span>
+            </button>
+          </div>
+          <h2 id="qv-title" class="font-headline text-headline-md text-on-surface mb-gutter-xs">Sovereign Emerald Silk Gown</h2>
+          <p id="qv-price" class="font-mono text-title-lg text-primary tabular-nums mb-gutter-sm">GH₵ 6,400</p>
+          <p id="qv-stock" class="font-label text-label-md uppercase text-on-surface-variant mb-gutter-md">In Stock • Ready to Ship</p>
+          <p id="qv-desc" class="font-body text-body-md text-on-surface-variant mb-gutter-md">
+            Hand-draped mulberry silk satin with architectural shoulder pleating and brushed gold clasp.
+          </p>
+
+          <div class="mb-gutter-md">
+            <span class="font-label text-label-md uppercase text-on-surface-variant block mb-gutter-xs">Select Size</span>
+            <div class="flex gap-gutter-xs">
+              <button type="button" class="px-3 py-1.5 border border-outline-variant font-mono text-mono-sm hover:border-primary">XS</button>
+              <button type="button" class="px-3 py-1.5 border border-primary bg-primary-container text-on-primary-container font-mono text-mono-sm">S</button>
+              <button type="button" class="px-3 py-1.5 border border-outline-variant font-mono text-mono-sm hover:border-primary">M</button>
+              <button type="button" class="px-3 py-1.5 border border-outline-variant font-mono text-mono-sm hover:border-primary">L</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-outline-variant">
+          <button type="button" onclick="addQuickViewToCart()" class="w-full py-3 bg-primary text-on-primary font-label text-label-lg uppercase tracking-widest hover:bg-on-primary-container transition-colors">
+            Add to Bag
+          </button>
+          <a href="https://wa.me/233240004820" target="_blank" rel="noopener" class="w-full py-2.5 border border-outline-variant text-center font-label text-label-md uppercase tracking-widest text-on-surface hover:border-primary">
+            Enquire via WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Slide-over Shopping Bag Drawer -->
+  <dialog id="cart-drawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="cart-drawer-title" class="bg-surface text-on-surface border-l border-outline-variant p-0 m-0 ml-auto h-full max-h-none w-full max-w-md backdrop:bg-on-surface/40">
+    <div class="flex flex-col min-h-screen justify-between">
+      <div>
+        <header class="flex items-center justify-between p-gutter-lg border-b border-outline-variant">
+          <h2 id="cart-drawer-title" class="font-headline text-headline-sm text-on-surface">Shopping Bag</h2>
+          <button type="button" onclick="closeCartDrawer()" aria-label="Close shopping bag" class="p-1 text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </header>
+        <div id="cart-items-list" class="p-gutter-lg flex flex-col gap-gutter-md"></div>
+      </div>
+
+      <footer class="p-gutter-lg border-t border-outline-variant bg-surface-container-low">
+        <div class="flex items-center justify-between mb-gutter-xs">
+          <span class="font-body text-body-md text-on-surface-variant">Subtotal</span>
+          <span id="cart-subtotal" class="font-mono text-mono-md text-on-surface tabular-nums">GH₵ 6,400</span>
+        </div>
+        <div class="flex items-center justify-between mb-gutter-md">
+          <span class="font-body text-body-sm text-on-surface-variant">Accra Express Delivery</span>
+          <span class="font-mono text-mono-sm text-primary">Complimentary</span>
+        </div>
+        <button type="button" onclick="showToast(&#39;Proceeding to Paystack &amp; Mobile Money Checkout&#39;)" class="w-full py-3.5 bg-primary text-on-primary font-label text-label-lg uppercase tracking-widest hover:bg-on-primary-container transition-colors">
+          Proceed to Checkout
+        </button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- Toast Feedback -->
+  <div id="toast-banner" hidden class="fixed bottom-gutter-lg right-gutter-lg z-50 bg-on-surface text-surface px-gutter-lg py-gutter-md border border-accent shadow-xl">
+    <p id="toast-message" class="font-body text-body-md"></p>
+  </div>
+
+  <script data-stitch-original-script="e4b521d5dc95ee5e===../../images/dress_emerald_gown.jpg|||2f0453d0611794d5===../../images/dress_ivory_midi.jpg|||0402e9c86e02f8a9===../../images/dress_charcoal_blazer.jpg|||205e275c0baa5666===../../images/dress_gold_cocktail.jpg|||6f08c6f4b044164a===../../images/dress_noir_velvet.jpg|||c41238cd34c6eefb===../../images/cat_shoes.jpg|||a3d8220039a641e6===../../images/shoe_sandals_gold.jpg|||4ecf28820ee866cd===../../images/cat_watches.jpg|||f01bfc7cf23609c0===../../images/watch_champagne_strap.jpg|||ea0604b0bbc54463===../../images/cat_bags.jpg|||32c5b18b5abab8d0===../../images/bag_ivory_clutch.jpg|||f7d69d762c8dc477===../../images/cat_accessories.jpg">
+    const CATALOGUE = [
+      { id: 0, name: "Sovereign Emerald Silk Gown", category: "Dresses", price: 6400, originalPrice: null, image: "https://lh3.googleusercontent.com/aida/ALJJyrCjqBtqBAmEzY_mjTlM_kPNKMjl8iEsqifpMeI07k0S3jxk1MJXNtRILirsHT8IV0qP4IvPMYH8h7mzAQ4d4w1tdAeKWqd78pfKbut2aCdpzvtYQrWNa8EMU2WPqX1oM_cvQ2EwWF87FAEZ5aaAQuvhtOTssxD-ucmbW4OcHof-n-SpkEdhXZp1gsxZIXQyB2O2Mv_CFymsxNk7-GCN-z0mqAqJqv8BbZxHBRL6bFON-WST9W5G69LBs-WbEg", rating: 4.9, reviews: 24, inStock: true, isNew: true, featured: true, popularity: 98, desc: "Bias-cut mulberry silk satin with hand-finished gold clasp." },
+      { id: 1, name: "Ivory Pleated Silk Midi", category: "Dresses", price: 4200, originalPrice: 4800, image: "https://lh3.googleusercontent.com/aida/ALJJyrBq13LAYkhjbqxpB_pJ_jkDlgvTODgMSnn5ApefwYXWFwwr7If7eSzW41U7fX2vgH4qTZYEYebUqa11MAabiHBsUFJjnshxrxJxQI5JvRN4tZsVg_5cMXYT6IhhpvrL2SH72xYBYMBv6XbF4a4rydhuYWOOVuV47_jDtFlFpq11zfdXINYRVYmnLIbJjxXJTbqTC_XJJw6LEgzHL_QAvwlxqEUVOsK3BeZkrd_ky1IGm_NqUEFwhCGaMw", rating: 4.8, reviews: 18, inStock: true, isNew: true, featured: true, popularity: 92, desc: "Knife-pleated ivory silk crepe with sculpted brushed-gold belt." },
+      { id: 2, name: "Charcoal Tailored Blazer Dress", category: "Dresses", price: 4850, originalPrice: null, image: "https://lh3.googleusercontent.com/aida/ALJJyrCL1kMAIqyUhpZS_fHdpV_SftlEXXAWWcInyBHuzaO-387zuIB7YRhkfKwbEqdiR9xi29qheQyx3v6xRfGzxieSRzih31NOg5qxNfK2wwMzgJiaPfYvqfm0cm41Ka5YHKzWlQiEmnaPoPHwOsXNPMUYo-MuiVv5vwyMeYPWun6jYY2TVWtkiYqoZP6BCyEa2fEdNjeBFW2Rv-2eF88jHVU67r1depuCZOc_cOMlYAcGw8BHCxMqQvCEJaOrVtwWIA", rating: 4.9, reviews: 31, inStock: true, isNew: false, featured: true, popularity: 95, desc: "Double-breasted virgin wool-silk dress with architectural lapels." },
+      { id: 3, name: "Champagne Jacquard Cocktail", category: "Dresses", price: 3900, originalPrice: 4400, image: "https://lh3.googleusercontent.com/aida/ALJJyrA0Fy44kPvRb7v_71s6l3CPtJ08C8kkBGpByxj4oFa24N_ze864tARJX3qxthw1qbKiu1blIavZOLMzwuFyMnRXOCVQDH2ldDf_neKfnefCcRaUEVrFQAnnT1mCIr1pgegTloaha3aJHBFuxydH1qM0OpmHOvyAkFBumMac_bT8Gc9eagQ_SIisppibMVyc3CDe2aDROf-gQ-IKlGlqNFkWgf4dxxrk9Cz73AmuTNkBBAxao5U050UTsGBm_d0", rating: 4.7, reviews: 14, inStock: true, isNew: false, featured: true, popularity: 84, desc: "Woven metallic-thread jacquard tailored to an hourglass line." },
+      { id: 4, name: "Forest Velvet Column Gown", category: "Dresses", price: 7100, originalPrice: null, image: "https://lh3.googleusercontent.com/aida/ALJJyrDaqozNTXGaKrV9hMnwu1AYU8VtQ25kwDQUbBorPoeBq3AKFLz85B96oWVy6k8LNaRkg6itmzxL7NK3MEKePSFgksf53eAl-E8PHwv5Eko-insLG96xWAnQYIte36FN2n8zJfra52n4z_nMr2TZt4fVXb17ksTxS8eOzC20KBulzGtOuZxownWUbjBc30pBY13qmaHd7g8jpRPBsM8aYHtjhL6BavOT-lzNMmC-mh4FkJfdeaTEmxeFyjC0", rating: 5.0, reviews: 11, inStock: false, isNew: true, featured: true, popularity: 90, desc: "Deep emerald silk-velvet evening column with subtle train." },
+      { id: 5, name: "Emerald Suede Slingbacks", category: "Shoes", price: 2450, originalPrice: null, image: "https://lh3.googleusercontent.com/aida/ALJJyrCGiyaI2icqu5G-gevgaQSMOBRrmuSFv0VDOD-x6BCaIeOcCZK_C9ODz96vNZRtpLJP1HruNcL8coaOopAPplb4zkxNkRD7aVD_0hM8rdmCSD8yh5rOR9jAbvW67GZ4SB0MMij4hiy1dqw6gLIzTkG62BqXEtUtqg3uAx4MYIQ2JFQng5ix9sQ9BZyVA1lYpCE5cUtZAP8u1mgvqyQb2XFu4e1nsXC8ZYO-QrIMVID3Kfg", rating: 4.8, reviews: 22, inStock: true, isNew: true, featured: false, popularity: 89, desc: "Italian suede pumps with sculpted 85mm brushed-gold heel." },
+      { id: 6, name: "Brushed Gold Strappy Sandals", category: "Shoes", price: 2150, originalPrice: 2500, image: "https://lh3.googleusercontent.com/aida/ALJJyrAzB08WO76QdyarHeEdWBAdZ7DVSnPtNzFLBzr4Hemfb7tejd8k0wV54Fol7i73mM7iyuahrIdxT7PB-AkVgaAY8_yIAzzbRuWmdrCnwJj1yLaLddfsdn6LjxCOpxloEnK8eNQ2KpShdPkfBo0Jkzc6Cv4UHLo_woWy8ATyCekz9QleF3EY516Ii3Xt4Obh420ycesSmnz-KNnIl-HRegQ1AtA_HGACeboXT0s-KH4aKbEc_j_c10A_iCk9", rating: 4.7, reviews: 16, inStock: true, isNew: true, featured: false, popularity: 82, desc: "Hand-lasted metallic calfskin evening sandals with ankle tie." },
+      { id: 7, name: "Atelier Emerald Chronometer", category: "Watches", price: 11200, originalPrice: null, image: "https://lh3.googleusercontent.com/aida/ALJJyrBHnd6JQpzvjUqo7sSp89-_lk6zcU3VkQlIpHV6ERqK3q6czkvq2mVVTkXSbrjMuqKI8ek0tmu3wu1lFKmJlAMRPE2u-i1Yx-BvdC1IWXqu0TRcd2PGwRFyVUcuwOrSmSPc44Zgj8q5Sw-_uu1jKZhyYZoPgX901REcPyfSjnjacFlGi2AgblYUOS01ldEI5fJoW5Fne4EIWKG9NTCAKqnN5-0zQSPm0oRniAVgoEvhN8jcsQ", rating: 5.0, reviews: 9, inStock: true, isNew: false, featured: true, popularity: 96, desc: "Automatic movement, emerald sunray dial, 18k gold-plated bezel." },
+      { id: 8, name: "Champagne Dial Dress Watch", category: "Watches", price: 8900, originalPrice: null, image: "https://lh3.googleusercontent.com/aida/ALJJyrBRqP3UX6Dvw_8_l-8qP6VPX-Jna0gV5_MPkpXIU_xE8iw3BvYUmWlGFSOMAd64MTBSqNxQlvaJpsUlOOjPCjro0xJEEf71mp2Bmn_SHaA6JvQvpV92uarYsfGXLvMnZohjuGNIz73rsqQqubaF9QIaJ9OLNny_Fb6r3FZC_-pizchKfUwk-iFubkN7uQhHTrx2nyxtStKAkp6hvwTkQsmlG6w0BD1bsvYTctNHC4cxMc7o2f6t62vVpaa1S5pv9A", rating: 4.9, reviews: 12, inStock: true, isNew: true, featured: false, popularity: 88, desc: "Ultra-slim 36mm gold case paired with emerald alligator strap." },
+      { id: 9, name: "Sovereign Calfskin Top-Handle", category: "Bags", price: 5300, originalPrice: null, image: "https://lh3.googleusercontent.com/aida/ALJJyrBOhar24GJytq9REER7h8YrhhtsoypIhA0YvIYLAXw1K_8hwHRtI2VmmvSjkd_xcRSXNgsg6Wt-kpboV_XXTKnSZxfO6A3rGDlHNnJv6ortLEMBygphz2UqW_6mDZKGxWPLZL89Q8dN7m4BVcNzUP-nb1J61Vq3Gg97VNkWN8v_hvOOfqEzs77qnsr8V0mGxiP9_LDNgNvezKXbJR5TUhVBDveNe4x4u_J1T4juljMS4w", rating: 4.9, reviews: 27, inStock: true, isNew: false, featured: true, popularity: 94, desc: "Full-grain emerald calfskin with signature turn-lock clasp." },
+      { id: 10, name: "Ivory Evening Frame Clutch", category: "Bags", price: 3100, originalPrice: 3600, image: "https://lh3.googleusercontent.com/aida/ALJJyrA_kkc82YLDWWJzjBCW6FABLOzSpV2StqYvj1q7lQr-eDtTO5U_EOyB6SZ9as3BZYgIy8SjnrxqFoav8TQ565DE2sVsHmET4Eouo-MYejRlhuMUJZikLcnuk9rHYgaZNkq-eTRr5bQoCeju1ig5jeytLMQgto2PoMDwJQQsisCi6g-CIXQIlVASxGAA-z-uDSKXpVgHk7imTbSujINEsrfS6QRvhK-lY3-QTfy_YMhNWRcTHNf88qJ2-Q", rating: 4.8, reviews: 15, inStock: true, isNew: true, featured: false, popularity: 86, desc: "Supple ivory leather clutch with emerald-inlaid gold clasp." },
+      { id: 11, name: "Mulberry Silk Twill Scarf Set", category: "Accessories", price: 1450, originalPrice: null, image: "https://lh3.googleusercontent.com/aida/ALJJyrBOG4l_EdgXwR2c1DEr-nX12sJuakO_HZ05TL7OjSBEKL-S30bspPaREhGhY8PfH4MY5BtLoO1S7aGeUmZtYRjrbxI_AQs4NOLri8IGAZIruISLAF6xJtg2I29wcdkIdZdkY2YXHU7oAtWJIEF_IP2sZPWwaDLwJk5HNG5aF5uP-mE6muJG26YaQOLqLAP-t3K2fvMq7LWysF2qpAtscti9xMHu0KN67LkcB4cd05GWm3gTOaP4QDbpIw", rating: 4.9, reviews: 34, inStock: true, isNew: false, featured: false, popularity: 91, desc: "Hand-rolled emerald silk scarf paired with sculptural ear cuffs." }
+    ];
+
+    let cart = [{ ...CATALOGUE[0], qty: 1 }];
+    let wishlist = [0, 7];
+    let recentlyViewed = [0, 5, 7, 9];
+    let searchKeyword = "";
+    let quickViewId = 0;
+
+    function formatGHC(num) {
+      return "GH\u20B5 " + num.toLocaleString("en-US");
+    }
+
+    function toggleMobileFilters() {
+      const sb = document.getElementById("filter-sidebar");
+      sb.classList.toggle("hidden");
+    }
+
+    function toggleSearchBar() {
+      const panel = document.getElementById("search-panel");
+      panel.hidden = !panel.hidden;
+      if (!panel.hidden) document.getElementById("header-search-input").focus();
+    }
+
+    function syncSearch(val) {
+      searchKeyword = val.trim().toLowerCase();
+      document.getElementById("sidebar-search").value = val;
+      document.getElementById("header-search-input").value = val;
+      applyFilters();
+    }
+
+    function quickFilterDept(dept) {
+      document.querySelectorAll(".dept-check").forEach((cb) => {
+        cb.checked = cb.value === dept;
+      });
+      applyFilters();
+    }
+
+    function resetFilters() {
+      searchKeyword = "";
+      document.getElementById("sidebar-search").value = "";
+      document.getElementById("header-search-input").value = "";
+      document.querySelectorAll(".dept-check").forEach((cb) => { cb.checked = false; });
+      document.querySelector('input[name="price-range"][value="all"]').checked = true;
+      document.getElementById("filter-instock").checked = false;
+      document.getElementById("filter-new").checked = false;
+      document.getElementById("filter-featured").checked = false;
+      document.getElementById("sort-select").value = "featured";
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const selectedDepts = Array.from(document.querySelectorAll(".dept-check:checked")).map((c) => c.value);
+      const priceRange = document.querySelector('input[name="price-range"]:checked').value;
+      const onlyInStock = document.getElementById("filter-instock").checked;
+      const onlyNew = document.getElementById("filter-new").checked;
+      const onlyFeatured = document.getElementById("filter-featured").checked;
+      const sortBy = document.getElementById("sort-select").value;
+
+      let list = CATALOGUE.filter((p) => {
+        if (selectedDepts.length && !selectedDepts.includes(p.category)) return false;
+        if (priceRange === "under3000" && p.price >= 3000) return false;
+        if (priceRange === "3000to6000" && (p.price < 3000 || p.price > 6000)) return false;
+        if (priceRange === "over6000" && p.price <= 6000) return false;
+        if (onlyInStock && !p.inStock) return false;
+        if (onlyNew && !p.isNew) return false;
+        if (onlyFeatured && !p.featured) return false;
+        if (searchKeyword && !(p.name.toLowerCase().includes(searchKeyword) || p.category.toLowerCase().includes(searchKeyword) || p.desc.toLowerCase().includes(searchKeyword))) return false;
+        return true;
+      });
+
+      if (sortBy === "price-asc") list.sort((a, b) => a.price - b.price);
+      else if (sortBy === "price-desc") list.sort((a, b) => b.price - a.price);
+      else if (sortBy === "popular") list.sort((a, b) => b.popularity - a.popularity);
+      else if (sortBy === "newest") list.sort((a, b) => Number(b.isNew) - Number(a.isNew));
+      else list.sort((a, b) => Number(b.featured) - Number(a.featured));
+
+      document.getElementById("results-count").textContent = list.length + (list.length === 1 ? " Piece" : " Pieces");
+
+      const chips = [];
+      if (selectedDepts.length) selectedDepts.forEach((d) => chips.push(d));
+      else chips.push("All Departments");
+      if (onlyInStock) chips.push("In Stock");
+      if (onlyNew) chips.push("New Arrivals");
+      if (onlyFeatured) chips.push("Featured");
+      document.getElementById("active-filter-chips").innerHTML = chips.map((c) => `
+        <span class="px-3 py-1 bg-primary-container text-on-primary-container font-label text-label-md uppercase tracking-widest">${c}</span>
+      `).join("");
+
+      const grid = document.getElementById("catalogue-grid");
+      const empty = document.getElementById("empty-state");
+      if (list.length === 0) {
+        grid.innerHTML = "";
+        empty.hidden = false;
+        return;
+      }
+      empty.hidden = true;
+      grid.innerHTML = list.map((p) => {
+        const isFav = wishlist.includes(p.id);
+        return `
+          <article
+            data-component-id="card-action"
+            data-component-type="card"
+            data-component-variant="action"
+            class="group bg-surface border border-outline-variant flex flex-col justify-between transition-transform duration-garment-hover ease-garment-hover hover:-translate-y-1"
+          >
+            <div>
+              <div class="relative aspect-[3/4] bg-surface-container-low overflow-hidden">
+                <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover transition-transform duration-garment-hover ease-garment-hover group-hover:scale-105">
+                ${p.isNew ? '<span class="absolute top-gutter-sm left-gutter-sm px-2.5 py-1 bg-surface/95 text-primary font-label text-label-md uppercase tracking-widest">New</span>' : ""}
+                <button
+                  type="button"
+                  onclick="toggleWishlist(${p.id})"
+                  aria-label="Toggle wishlist for ${p.name}"
+                  class="absolute top-gutter-sm right-gutter-sm w-9 h-9 rounded-full bg-surface/90 flex items-center justify-center transition-colors ${isFav ? "text-primary" : "text-on-surface-variant hover:text-primary"}"
+                >
+                  <span class="material-symbols-outlined text-title-md" ${isFav ? 'style="font-variation-settings: \'FILL\' 1;"' : ""} aria-hidden="true">favorite</span>
+                </button>
+              </div>
+              <div class="p-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <p class="font-label text-label-md uppercase text-on-surface-variant">${p.category}</p>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">${p.rating.toFixed(1)} &#9733; (${p.reviews})</span>
+                </div>
+                <h3 class="font-headline text-headline-sm text-on-surface mt-0.5">${p.name}</h3>
+                <div class="flex items-baseline gap-gutter-sm mt-gutter-xs">
+                  <p class="font-mono text-mono-md text-primary tabular-nums">${formatGHC(p.price)}</p>
+                  ${p.originalPrice ? `<p class="font-mono text-mono-sm text-on-surface-variant line-through tabular-nums">${formatGHC(p.originalPrice)}</p>` : ""}
+                </div>
+                <p class="font-label text-label-md uppercase mt-gutter-xs ${p.inStock ? "text-primary" : "text-error"}">
+                  ${p.inStock ? "In Stock" : "Waitlist Only"}
+                </p>
+              </div>
+            </div>
+            <div class="px-gutter-md pb-gutter-md pt-gutter-sm border-t border-outline-variant flex items-center gap-gutter-sm">
+              <button type="button" onclick="openQuickView(${p.id})" class="flex-1 py-2 border border-outline-variant font-label text-label-md uppercase tracking-widest text-on-surface hover:border-primary">Quick View</button>
+              <button type="button" ${p.inStock ? "" : "disabled"} onclick="addToCart(${p.id})" class="flex-1 py-2 bg-primary text-on-primary font-label text-label-md uppercase tracking-widest hover:bg-on-primary-container disabled:opacity-40">
+                ${p.inStock ? "Add to Bag" : "Sold Out"}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderRecentlyViewed() {
+      const el = document.getElementById("recently-viewed-grid");
+      el.innerHTML = recentlyViewed.slice(0, 4).map((id) => {
+        const p = CATALOGUE.find((item) => item.id === id);
+        if (!p) return "";
+        return `
+          <button type="button" onclick="openQuickView(${p.id})" class="text-left bg-surface border border-outline-variant p-gutter-sm hover:border-primary transition-colors">
+            <div class="aspect-[3/4] bg-surface-container-low overflow-hidden mb-gutter-sm">
+              <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover">
+            </div>
+            <h3 class="font-headline text-title-md text-on-surface">${p.name}</h3>
+            <p class="font-mono text-mono-sm text-primary tabular-nums">${formatGHC(p.price)}</p>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function toggleWishlist(id) {
+      if (wishlist.includes(id)) wishlist = wishlist.filter((i) => i !== id);
+      else wishlist.push(id);
+      document.getElementById("wishlist-count").textContent = wishlist.length;
+      applyFilters();
+      showToast("Wishlist updated");
+    }
+
+    function addToCart(id) {
+      const prod = CATALOGUE.find((p) => p.id === id);
+      if (!prod) return;
+      const existing = cart.find((item) => item.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ ...prod, qty: 1 });
+      updateCartUI();
+      showToast("Added " + prod.name + " to your bag");
+    }
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cart-count").textContent = totalQty;
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      document.getElementById("cart-subtotal").textContent = formatGHC(subtotal);
+      const list = document.getElementById("cart-items-list");
+      list.innerHTML = cart.length === 0
+        ? '<p class="font-body text-body-md text-on-surface-variant">Your shopping bag is currently empty.</p>'
+        : cart.map((item) => `
+          <div class="flex gap-gutter-md pb-gutter-md border-b border-outline-variant">
+            <img src="${item.image}" alt="${item.name}" class="w-16 h-20 object-cover bg-surface-container-low">
+            <div class="flex-1">
+              <h3 class="font-headline text-title-md text-on-surface">${item.name}</h3>
+              <p class="font-mono text-mono-sm text-primary tabular-nums">${formatGHC(item.price)}</p>
+              <div class="flex items-center gap-gutter-sm mt-gutter-xs">
+                <button type="button" onclick="changeQty(${item.id}, -1)" class="w-6 h-6 border border-outline-variant text-on-surface">-</button>
+                <span class="font-mono text-mono-sm tabular-nums">${item.qty}</span>
+                <button type="button" onclick="changeQty(${item.id}, 1)" class="w-6 h-6 border border-outline-variant text-on-surface">+</button>
+              </div>
+            </div>
+          </div>
+        `).join("");
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find((i) => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter((i) => i.id !== id);
+      updateCartUI();
+    }
+
+    function openCartDrawer() {
+      updateCartUI();
+      document.getElementById("cart-drawer").showModal();
+    }
+
+    function closeCartDrawer() {
+      document.getElementById("cart-drawer").close();
+    }
+
+    function openQuickView(id) {
+      const prod = CATALOGUE.find((p) => p.id === id) || CATALOGUE[0];
+      quickViewId = prod.id;
+      recentlyViewed = [prod.id, ...recentlyViewed.filter((i) => i !== prod.id)].slice(0, 4);
+      renderRecentlyViewed();
+      document.getElementById("qv-img").src = prod.image;
+      document.getElementById("qv-img").alt = prod.name;
+      document.getElementById("qv-cat").textContent = prod.category;
+      document.getElementById("qv-title").textContent = prod.name;
+      document.getElementById("qv-price").textContent = formatGHC(prod.price);
+      document.getElementById("qv-stock").textContent = prod.inStock ? "In Stock \u2022 Ready to Ship" : "Atelier Waitlist Only";
+      document.getElementById("qv-desc").textContent = prod.desc;
+      document.getElementById("quick-view-modal").showModal();
+    }
+
+    function closeQuickView() {
+      document.getElementById("quick-view-modal").close();
+    }
+
+    function addQuickViewToCart() {
+      addToCart(quickViewId);
+      closeQuickView();
+      openCartDrawer();
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const banner = document.getElementById("toast-banner");
+      document.getElementById("toast-message").textContent = msg;
+      banner.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { banner.hidden = true; }, 2800);
+    }
+
+    applyFilters();
+    renderRecentlyViewed();
+    updateCartUI();
+  </script>
+
+
+</body></html>

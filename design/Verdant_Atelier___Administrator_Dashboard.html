@@ -1,0 +1,609 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verdant Atelier — Administrator Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bb68c5e89676a081===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-green': '#046A38',
+        'pure-white': '#FFFFFF',
+        'soft-ivory': '#F9F7F2',
+        'dark-charcoal': '#1C1E1D',
+        'subtle-gold': '#C5A059',
+        'primary': '#046A38',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E9F4E7',
+        'on-primary-container': '#00210D',
+        'secondary': '#775A19',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEFD7',
+        'on-secondary-container': '#261900',
+        'accent': '#C5A059',
+        'on-accent': '#1C1E1D',
+        'surface': '#FFFFFF',
+        'on-surface': '#1C1E1D',
+        'surface-container-low': '#F9F7F2',
+        'surface-container': '#F1F1EF',
+        'surface-container-high': '#E2E3E0',
+        'on-surface-variant': '#454746',
+        'outline': '#767776',
+        'outline-variant': '#E2E3E0',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#046A38',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Alata"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Alata"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.015em', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.01em', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.01em', fontWeight: '500' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.005em', fontWeight: '500' }],
+        'headline-md': ['26px', { lineHeight: '32px', fontWeight: '500' }],
+        'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.08em', fontWeight: '400' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '0.1em', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '20px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '420ms',
+        'surface-exit': '240ms',
+        'garment-hover': '500ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'garment-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+        'garment-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,400..700;1,5..1200,400..600&amp;family=Alata&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Separate Protected Administrator Sidebar -->
+    <aside class="w-full lg:w-64 bg-on-surface text-surface flex flex-col justify-between shrink-0">
+      <div>
+        <div class="p-gutter-lg border-b border-on-surface-variant flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-accent">
+              <path d="M12 2L20 12L12 22L4 12L12 2Z" stroke="currentColor" stroke-width="1.5"></path>
+            </svg>
+            <span data-design-text-token="title-md" class="font-headline text-title-md uppercase tracking-wide text-surface">Atelier Admin</span>
+          </div>
+          <span class="px-2 py-0.5 bg-primary text-on-primary font-mono text-mono-sm">RBAC</span>
+        </div>
+
+        <nav aria-label="Administrator Navigation" class="p-gutter-md flex lg:flex-col gap-gutter-xs overflow-x-auto">
+          <button type="button" onclick="switchAdminTab(&#39;overview&#39;)" data-admin-tab="overview" class="admin-nav-btn flex items-center gap-gutter-sm px-3.5 py-2.5 bg-primary text-on-primary font-label text-label-md uppercase tracking-widest text-left whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </button>
+          <button type="button" onclick="switchAdminTab(&#39;products&#39;)" data-admin-tab="products" class="admin-nav-btn flex items-center gap-gutter-sm px-3.5 py-2.5 text-surface-container-high hover:text-surface font-label text-label-md uppercase tracking-widest text-left whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">checkroom</span>
+            <span>Products &amp; Stock</span>
+          </button>
+          <button type="button" onclick="switchAdminTab(&#39;orders&#39;)" data-admin-tab="orders" class="admin-nav-btn flex items-center gap-gutter-sm px-3.5 py-2.5 text-surface-container-high hover:text-surface font-label text-label-md uppercase tracking-widest text-left whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+            <span>Orders</span>
+          </button>
+          <button type="button" onclick="switchAdminTab(&#39;payments&#39;)" data-admin-tab="payments" class="admin-nav-btn flex items-center gap-gutter-sm px-3.5 py-2.5 text-surface-container-high hover:text-surface font-label text-label-md uppercase tracking-widest text-left whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+            <span>Payments</span>
+          </button>
+          <button type="button" onclick="switchAdminTab(&#39;showroom&#39;)" data-admin-tab="showroom" class="admin-nav-btn flex items-center gap-gutter-sm px-3.5 py-2.5 text-surface-container-high hover:text-surface font-label text-label-md uppercase tracking-widest text-left whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">360</span>
+            <span>3D Showroom</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="hidden lg:block p-gutter-lg border-t border-on-surface-variant">
+        <p class="font-label text-label-md uppercase text-accent">Signed in as</p>
+        <p class="font-body text-body-md text-surface">Kwame Boateng • Director</p>
+        <a href="../maison-homepage/MaisonHomepage.html" class="inline-block mt-gutter-sm font-label text-label-md uppercase text-surface-container-high hover:text-surface underline">View Storefront →</a>
+      </div>
+    </aside>
+
+    <!-- Main Admin Workspace -->
+    <main class="flex-1 p-gutter-md lg:p-gutter-xl">
+      <!-- Top Bar -->
+      <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pb-gutter-lg mb-gutter-xl border-b border-outline-variant">
+        <div>
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-primary tracking-widest">Protected Management Console</span>
+          <h1 id="admin-page-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+            Executive Overview
+          </h1>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="openAddProductModal()" class="inline-flex items-center gap-gutter-xs px-5 py-2.5 bg-primary text-on-primary font-label text-label-md uppercase tracking-widest hover:bg-on-primary-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span>Add Product</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- TAB 1: Executive Overview & Analytics -->
+      <section id="admin-tab-overview" class="flex flex-col gap-gutter-xl">
+        <!-- 4 KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg">
+          <article class="bg-surface border border-outline-variant p-gutter-lg">
+            <span class="font-label text-label-md uppercase text-on-surface-variant">Total Revenue</span>
+            <p class="font-mono text-headline-md text-primary tabular-nums mt-gutter-xs">GH₵ 284,650</p>
+            <span class="font-mono text-mono-sm text-primary">+18.4% vs last month</span>
+          </article>
+          <article class="bg-surface border border-outline-variant p-gutter-lg">
+            <span class="font-label text-label-md uppercase text-on-surface-variant">Total Orders</span>
+            <p class="font-mono text-headline-md text-on-surface tabular-nums mt-gutter-xs">142</p>
+            <span class="font-mono text-mono-sm text-on-surface-variant">12 Pending • 130 Completed</span>
+          </article>
+          <article class="bg-surface border border-outline-variant p-gutter-lg">
+            <span class="font-label text-label-md uppercase text-on-surface-variant">Active Catalogue</span>
+            <p class="font-mono text-headline-md text-on-surface tabular-nums mt-gutter-xs">48 Pieces</p>
+            <span class="font-mono text-mono-sm text-secondary">3 Low-Stock Alerts</span>
+          </article>
+          <article class="bg-surface border border-outline-variant p-gutter-lg">
+            <span class="font-label text-label-md uppercase text-on-surface-variant">Registered Clients</span>
+            <p class="font-mono text-headline-md text-on-surface tabular-nums mt-gutter-xs">318</p>
+            <span class="font-mono text-mono-sm text-primary">64% Repeat Buyers</span>
+          </article>
+        </div>
+
+        <!-- Revenue Chart & Best Sellers -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+          <div class="lg:col-span-7 bg-surface border border-outline-variant p-gutter-lg">
+            <div class="flex items-center justify-between mb-gutter-lg">
+              <h2 class="font-headline text-headline-sm text-on-surface">Monthly Revenue (GH₵)</h2>
+              <span class="font-mono text-mono-sm text-on-surface-variant">H2 2026</span>
+            </div>
+            <!-- Clean Architectural Bar Chart -->
+            <div class="grid grid-cols-6 gap-gutter-md items-end h-52 pt-gutter-lg border-b border-outline-variant">
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <div class="w-full bg-primary-container h-20"></div>
+                <span class="font-mono text-mono-sm text-on-surface-variant pb-2">Jul</span>
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <div class="w-full bg-primary-container h-28"></div>
+                <span class="font-mono text-mono-sm text-on-surface-variant pb-2">Aug</span>
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <div class="w-full bg-primary-container h-24"></div>
+                <span class="font-mono text-mono-sm text-on-surface-variant pb-2">Sep</span>
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <div class="w-full bg-primary-container h-36"></div>
+                <span class="font-mono text-mono-sm text-on-surface-variant pb-2">Oct</span>
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <div class="w-full bg-primary h-40"></div>
+                <span class="font-mono text-mono-sm text-on-surface-variant pb-2">Nov</span>
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <div class="w-full bg-primary h-44"></div>
+                <span class="font-mono text-mono-sm text-primary pb-2">Dec</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-surface border border-outline-variant p-gutter-lg">
+            <h2 class="font-headline text-headline-sm text-on-surface mb-gutter-md">Best-Selling Pieces</h2>
+            <div class="divide-y divide-outline-variant">
+              <div class="py-gutter-sm flex items-center justify-between">
+                <div>
+                  <p class="font-title text-title-md text-on-surface">Sovereign Emerald Silk Gown</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">28 sold • Dresses</p>
+                </div>
+                <span class="font-mono text-mono-md text-primary tabular-nums">GH₵ 179,200</span>
+              </div>
+              <div class="py-gutter-sm flex items-center justify-between">
+                <div>
+                  <p class="font-title text-title-md text-on-surface">Atelier Emerald Chronometer</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">9 sold • Watches</p>
+                </div>
+                <span class="font-mono text-mono-md text-primary tabular-nums">GH₵ 100,800</span>
+              </div>
+              <div class="py-gutter-sm flex items-center justify-between">
+                <div>
+                  <p class="font-title text-title-md text-on-surface">Sovereign Calfskin Top-Handle</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">14 sold • Bags</p>
+                </div>
+                <span class="font-mono text-mono-md text-primary tabular-nums">GH₵ 74,200</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Product & Inventory Management -->
+      <section id="admin-tab-products" hidden class="bg-surface border border-outline-variant overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-outline-variant bg-surface-container-low">
+              <th class="p-gutter-md font-label text-label-md uppercase text-on-surface-variant">Piece</th>
+              <th class="p-gutter-md font-label text-label-md uppercase text-on-surface-variant">Category</th>
+              <th class="p-gutter-md font-label text-label-md uppercase text-on-surface-variant">Price</th>
+              <th class="p-gutter-md font-label text-label-md uppercase text-on-surface-variant">Stock</th>
+              <th class="p-gutter-md font-label text-label-md uppercase text-on-surface-variant">3D Showroom</th>
+            </tr>
+          </thead>
+          <tbody id="admin-product-rows" class="divide-y divide-outline-variant">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </section>
+
+      <!-- TAB 3: Order Management -->
+      <section id="admin-tab-orders" hidden class="bg-surface border border-outline-variant overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-outline-variant bg-surface-container-low">
+              <th class="p-gutter-md font-label text-label-md uppercase text-on-surface-variant">Order ID</th>
+              <th class="p-gutter-md font-label text-label-md uppercase text-on-surface-variant">Client</th>
+              <th class="p-gutter-md font-label text-label-md uppercase text-on-surface-variant">Payment</th>
+              <th class="p-gutter-md font-label text-label-md uppercase text-on-surface-variant">Total</th>
+              <th class="p-gutter-md font-label text-label-md uppercase text-on-surface-variant">Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant">
+            <tr>
+              <td class="p-gutter-md font-mono text-mono-md text-primary">VA-2026-8841</td>
+              <td class="p-gutter-md font-body text-body-md">Abena Mensah-Bonsu</td>
+              <td class="p-gutter-md font-body text-body-sm text-on-surface-variant">MTN MoMo (Verified)</td>
+              <td class="p-gutter-md font-mono text-mono-md tabular-nums">GH₵ 8,850</td>
+              <td class="p-gutter-md">
+                <select aria-label="Order status VA-2026-8841" class="bg-surface border border-outline-variant px-2 py-1 font-label text-label-md uppercase">
+                  <option>Shipped</option>
+                  <option>Pending</option>
+                  <option>Processing</option>
+                  <option>Delivered</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td class="p-gutter-md font-mono text-mono-md text-primary">VA-2026-8839</td>
+              <td class="p-gutter-md font-body text-body-md">Efua Sutherland</td>
+              <td class="p-gutter-md font-body text-body-sm text-on-surface-variant">Paystack Visa</td>
+              <td class="p-gutter-md font-mono text-mono-md tabular-nums">GH₵ 11,200</td>
+              <td class="p-gutter-md">
+                <select aria-label="Order status VA-2026-8839" class="bg-surface border border-outline-variant px-2 py-1 font-label text-label-md uppercase">
+                  <option>Processing</option>
+                  <option>Pending</option>
+                  <option>Shipped</option>
+                  <option>Delivered</option>
+                </select>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- TAB 4: Payments & Ghanaian Gateways -->
+      <section id="admin-tab-payments" hidden class="flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg">
+          <article class="bg-surface border border-outline-variant p-gutter-lg">
+            <div class="flex items-center justify-between mb-gutter-xs">
+              <span class="font-label text-label-md uppercase text-on-surface-variant">Paystack Gateway</span>
+              <span class="px-2 py-0.5 bg-primary-container text-on-primary-container font-label text-label-md uppercase">Live</span>
+            </div>
+            <p class="font-mono text-headline-sm text-primary tabular-nums">GH₵ 284,650</p>
+            <span class="font-body text-body-sm text-on-surface-variant">Webhook Signature Verified</span>
+          </article>
+
+          <article class="bg-surface border border-outline-variant p-gutter-lg">
+            <div class="flex items-center justify-between mb-gutter-xs">
+              <span class="font-label text-label-md uppercase text-on-surface-variant">Mobile Money (MTN / Telecel)</span>
+              <span class="px-2 py-0.5 bg-primary-container text-on-primary-container font-label text-label-md uppercase">Active</span>
+            </div>
+            <p class="font-mono text-headline-sm text-on-surface tabular-nums">68% Share</p>
+            <span class="font-body text-body-sm text-on-surface-variant">Instant MoMo Prompt Enabled</span>
+          </article>
+
+          <article class="bg-surface border border-outline-variant p-gutter-lg">
+            <div class="flex items-center justify-between mb-gutter-xs">
+              <span class="font-label text-label-md uppercase text-on-surface-variant">Pending Verification</span>
+              <span class="px-2 py-0.5 bg-secondary-container text-on-secondary-container font-label text-label-md uppercase">2 Held</span>
+            </div>
+            <p class="font-mono text-headline-sm text-secondary tabular-nums">GH₵ 12,400</p>
+            <span class="font-body text-body-sm text-on-surface-variant">Awaiting Server Callback</span>
+          </article>
+        </div>
+
+        <div class="bg-surface border border-outline-variant overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant bg-surface-container-low">
+                <th class="p-gutter-md font-label text-label-md uppercase text-on-surface-variant">Reference</th>
+                <th class="p-gutter-md font-label text-label-md uppercase text-on-surface-variant">Order</th>
+                <th class="p-gutter-md font-label text-label-md uppercase text-on-surface-variant">Channel</th>
+                <th class="p-gutter-md font-label text-label-md uppercase text-on-surface-variant">Amount</th>
+                <th class="p-gutter-md font-label text-label-md uppercase text-on-surface-variant">Verification</th>
+                <th class="p-gutter-md font-label text-label-md uppercase text-on-surface-variant">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr>
+                <td class="p-gutter-md font-mono text-mono-sm text-on-surface">PSK_GH_994821A</td>
+                <td class="p-gutter-md font-mono text-mono-md text-primary">VA-2026-8841</td>
+                <td class="p-gutter-md font-body text-body-md">MTN Mobile Money</td>
+                <td class="p-gutter-md font-mono text-mono-md tabular-nums">GH₵ 8,850</td>
+                <td class="p-gutter-md">
+                  <span class="px-2.5 py-1 bg-primary-container text-on-primary-container font-label text-label-md uppercase">Verified</span>
+                </td>
+                <td class="p-gutter-md">
+                  <button type="button" onclick="this.textContent=&#39;Refunded&#39;" class="font-label text-label-md uppercase text-on-surface-variant hover:text-error">Refund</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="p-gutter-md font-mono text-mono-sm text-on-surface">PSK_GH_994815B</td>
+                <td class="p-gutter-md font-mono text-mono-md text-primary">VA-2026-8839</td>
+                <td class="p-gutter-md font-body text-body-md">Visa Card (3DS)</td>
+                <td class="p-gutter-md font-mono text-mono-md tabular-nums">GH₵ 11,200</td>
+                <td class="p-gutter-md">
+                  <span class="px-2.5 py-1 bg-primary-container text-on-primary-container font-label text-label-md uppercase">Verified</span>
+                </td>
+                <td class="p-gutter-md">
+                  <button type="button" onclick="this.textContent=&#39;Refunded&#39;" class="font-label text-label-md uppercase text-on-surface-variant hover:text-error">Refund</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="p-gutter-md font-mono text-mono-sm text-on-surface">PSK_GH_994802C</td>
+                <td class="p-gutter-md font-mono text-mono-md text-primary">VA-2026-8834</td>
+                <td class="p-gutter-md font-body text-body-md">Telecel Cash</td>
+                <td class="p-gutter-md font-mono text-mono-md tabular-nums">GH₵ 6,400</td>
+                <td class="p-gutter-md">
+                  <span id="status-994802C" class="px-2.5 py-1 bg-secondary-container text-on-secondary-container font-label text-label-md uppercase">Pending Webhook</span>
+                </td>
+                <td class="p-gutter-md">
+                  <button type="button" onclick="document.getElementById(&#39;status-994802C&#39;).textContent=&#39;Verified&#39;; document.getElementById(&#39;status-994802C&#39;).className=&#39;px-2.5 py-1 bg-primary-container text-on-primary-container font-label text-label-md uppercase&#39;; this.textContent=&#39;Verified&#39;;" class="font-label text-label-md uppercase text-primary hover:underline">Re-Verify</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Paystack Configuration & Webhook Log -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+          <div class="lg:col-span-5 bg-surface border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <h2 class="font-headline text-headline-sm text-on-surface">Paystack Configuration</h2>
+              <span class="px-2 py-0.5 bg-primary-container text-on-primary-container font-mono text-mono-sm uppercase">Live Mode</span>
+            </div>
+            <div>
+              <label for="psk-pub" class="font-label text-label-md uppercase text-on-surface-variant block mb-gutter-xs">Public Key (Frontend)</label>
+              <input id="psk-pub" type="text" value="pk_live_verdant_••••••••••••84a1" readonly class="w-full bg-surface-container-low border border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface">
+            </div>
+            <div>
+              <label for="psk-webhook" class="font-label text-label-md uppercase text-on-surface-variant block mb-gutter-xs">Server Webhook Endpoint</label>
+              <input id="psk-webhook" type="text" value="https://api.verdantatelier.com/webhooks/paystack" readonly class="w-full bg-surface-container-low border border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface">
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">
+              Secret keys remain strictly in server environment variables and are never exposed to the browser.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 bg-surface border border-outline-variant p-gutter-lg">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm mb-gutter-md">
+              <h2 class="font-headline text-headline-sm text-on-surface">Webhook Verification Log</h2>
+              <span class="font-mono text-mono-sm text-primary">HMAC-SHA512</span>
+            </div>
+            <div class="divide-y divide-outline-variant font-mono text-mono-sm">
+              <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <span class="text-primary">charge.success</span>
+                <span class="text-on-surface">PSK_GH_994821A • GH₵ 8,850</span>
+                <span class="text-on-surface-variant">200 OK • 2m ago</span>
+              </div>
+              <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <span class="text-primary">charge.success</span>
+                <span class="text-on-surface">PSK_GH_994815B • GH₵ 11,200</span>
+                <span class="text-on-surface-variant">200 OK • 1h ago</span>
+              </div>
+              <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <span class="text-secondary">charge.pending</span>
+                <span class="text-on-surface">PSK_GH_994802C • GH₵ 6,400</span>
+                <span class="text-on-surface-variant">Awaiting MoMo PIN</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: 3D Showroom Curation -->
+      <section id="admin-tab-showroom" hidden class="bg-surface border border-outline-variant p-gutter-lg">
+        <div class="mb-gutter-lg">
+          <h2 class="font-headline text-headline-md text-on-surface">3D Rotating Dress Salon Order</h2>
+          <p class="font-body text-body-md text-on-surface-variant">Select and reorder the 5 couture dresses featured in the homepage 3D circular carousel.</p>
+        </div>
+        <div id="admin-showroom-list" class="flex flex-col gap-gutter-sm">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add Product Modal -->
+  <dialog id="add-product-modal" class="bg-surface text-on-surface border border-outline-variant p-0 max-w-lg w-full shadow-2xl backdrop:bg-on-surface/50">
+    <header class="flex items-center justify-between p-gutter-lg border-b border-outline-variant">
+      <h2 class="font-headline text-headline-sm text-on-surface">Add New Piece</h2>
+      <button type="button" onclick="document.getElementById(&#39;add-product-modal&#39;).close()" aria-label="Close" class="p-1 text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </header>
+    <div class="p-gutter-lg flex flex-col gap-gutter-md">
+      <div>
+        <label for="new-prod-name" class="font-label text-label-md uppercase text-on-surface-variant block mb-gutter-xs">Product Name</label>
+        <input id="new-prod-name" type="text" placeholder="e.g. Emerald Silk Wrap Dress" class="w-full bg-surface border border-outline-variant px-3 py-2 font-body text-body-md">
+      </div>
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <div>
+          <label for="new-prod-cat" class="font-label text-label-md uppercase text-on-surface-variant block mb-gutter-xs">Category</label>
+          <select id="new-prod-cat" class="w-full bg-surface border border-outline-variant px-3 py-2 font-body text-body-md">
+            <option>Dresses</option>
+            <option>Shoes</option>
+            <option>Watches</option>
+            <option>Bags</option>
+            <option>Accessories</option>
+          </select>
+        </div>
+        <div>
+          <label for="new-prod-price" class="font-label text-label-md uppercase text-on-surface-variant block mb-gutter-xs">Price (GH₵)</label>
+          <input id="new-prod-price" type="number" value="4500" class="w-full bg-surface border border-outline-variant px-3 py-2 font-mono text-mono-md">
+        </div>
+      </div>
+    </div>
+    <footer class="flex justify-end gap-gutter-sm p-gutter-lg border-t border-outline-variant bg-surface-container-low">
+      <button type="button" onclick="document.getElementById(&#39;add-product-modal&#39;).close()" class="px-5 py-2 border border-outline-variant font-label text-label-md uppercase">Cancel</button>
+      <button type="button" onclick="saveNewProduct()" class="px-6 py-2 bg-primary text-on-primary font-label text-label-md uppercase">Publish to Catalogue</button>
+    </footer>
+  </dialog>
+
+  <script data-stitch-original-script="e4b521d5dc95ee5e===../../images/dress_emerald_gown.jpg|||2f0453d0611794d5===../../images/dress_ivory_midi.jpg|||0402e9c86e02f8a9===../../images/dress_charcoal_blazer.jpg|||205e275c0baa5666===../../images/dress_gold_cocktail.jpg|||6f08c6f4b044164a===../../images/dress_noir_velvet.jpg|||4ecf28820ee866cd===../../images/cat_watches.jpg|||e4b521d5dc95ee5e===../../images/dress_emerald_gown.jpg">
+    const ADMIN_PRODUCTS = [
+      { name: "Sovereign Emerald Silk Gown", category: "Dresses", price: 6400, stock: 4, showroom: true, image: "https://lh3.googleusercontent.com/aida/ALJJyrCjqBtqBAmEzY_mjTlM_kPNKMjl8iEsqifpMeI07k0S3jxk1MJXNtRILirsHT8IV0qP4IvPMYH8h7mzAQ4d4w1tdAeKWqd78pfKbut2aCdpzvtYQrWNa8EMU2WPqX1oM_cvQ2EwWF87FAEZ5aaAQuvhtOTssxD-ucmbW4OcHof-n-SpkEdhXZp1gsxZIXQyB2O2Mv_CFymsxNk7-GCN-z0mqAqJqv8BbZxHBRL6bFON-WST9W5G69LBs-WbEg" },
+      { name: "Ivory Pleated Silk Midi", category: "Dresses", price: 4200, stock: 7, showroom: true, image: "https://lh3.googleusercontent.com/aida/ALJJyrBq13LAYkhjbqxpB_pJ_jkDlgvTODgMSnn5ApefwYXWFwwr7If7eSzW41U7fX2vgH4qTZYEYebUqa11MAabiHBsUFJjnshxrxJxQI5JvRN4tZsVg_5cMXYT6IhhpvrL2SH72xYBYMBv6XbF4a4rydhuYWOOVuV47_jDtFlFpq11zfdXINYRVYmnLIbJjxXJTbqTC_XJJw6LEgzHL_QAvwlxqEUVOsK3BeZkrd_ky1IGm_NqUEFwhCGaMw" },
+      { name: "Charcoal Tailored Blazer Dress", category: "Dresses", price: 4850, stock: 2, showroom: true, image: "https://lh3.googleusercontent.com/aida/ALJJyrCL1kMAIqyUhpZS_fHdpV_SftlEXXAWWcInyBHuzaO-387zuIB7YRhkfKwbEqdiR9xi29qheQyx3v6xRfGzxieSRzih31NOg5qxNfK2wwMzgJiaPfYvqfm0cm41Ka5YHKzWlQiEmnaPoPHwOsXNPMUYo-MuiVv5vwyMeYPWun6jYY2TVWtkiYqoZP6BCyEa2fEdNjeBFW2Rv-2eF88jHVU67r1depuCZOc_cOMlYAcGw8BHCxMqQvCEJaOrVtwWIA" },
+      { name: "Champagne Jacquard Cocktail", category: "Dresses", price: 3900, stock: 5, showroom: true, image: "https://lh3.googleusercontent.com/aida/ALJJyrA0Fy44kPvRb7v_71s6l3CPtJ08C8kkBGpByxj4oFa24N_ze864tARJX3qxthw1qbKiu1blIavZOLMzwuFyMnRXOCVQDH2ldDf_neKfnefCcRaUEVrFQAnnT1mCIr1pgegTloaha3aJHBFuxydH1qM0OpmHOvyAkFBumMac_bT8Gc9eagQ_SIisppibMVyc3CDe2aDROf-gQ-IKlGlqNFkWgf4dxxrk9Cz73AmuTNkBBAxao5U050UTsGBm_d0" },
+      { name: "Forest Velvet Column Gown", category: "Dresses", price: 7100, stock: 0, showroom: true, image: "https://lh3.googleusercontent.com/aida/ALJJyrDaqozNTXGaKrV9hMnwu1AYU8VtQ25kwDQUbBorPoeBq3AKFLz85B96oWVy6k8LNaRkg6itmzxL7NK3MEKePSFgksf53eAl-E8PHwv5Eko-insLG96xWAnQYIte36FN2n8zJfra52n4z_nMr2TZt4fVXb17ksTxS8eOzC20KBulzGtOuZxownWUbjBc30pBY13qmaHd7g8jpRPBsM8aYHtjhL6BavOT-lzNMmC-mh4FkJfdeaTEmxeFyjC0" },
+      { name: "Atelier Emerald Chronometer", category: "Watches", price: 11200, stock: 3, showroom: false, image: "https://lh3.googleusercontent.com/aida/ALJJyrBHnd6JQpzvjUqo7sSp89-_lk6zcU3VkQlIpHV6ERqK3q6czkvq2mVVTkXSbrjMuqKI8ek0tmu3wu1lFKmJlAMRPE2u-i1Yx-BvdC1IWXqu0TRcd2PGwRFyVUcuwOrSmSPc44Zgj8q5Sw-_uu1jKZhyYZoPgX901REcPyfSjnjacFlGi2AgblYUOS01ldEI5fJoW5Fne4EIWKG9NTCAKqnN5-0zQSPm0oRniAVgoEvhN8jcsQ" }
+    ];
+
+    function switchAdminTab(tab) {
+      ["overview", "products", "orders", "payments", "showroom"].forEach((t) => {
+        document.getElementById("admin-tab-" + t).hidden = t !== tab;
+      });
+      const titles = {
+        overview: "Executive Overview",
+        products: "Product & Inventory Management",
+        orders: "Order Management",
+        payments: "Payments & Gateways",
+        showroom: "3D Showroom Curation"
+      };
+      document.getElementById("admin-page-title").textContent = titles[tab];
+      document.querySelectorAll(".admin-nav-btn").forEach((btn) => {
+        const active = btn.dataset.adminTab === tab;
+        btn.className = active
+          ? "admin-nav-btn flex items-center gap-gutter-sm px-3.5 py-2.5 bg-primary text-on-primary font-label text-label-md uppercase tracking-widest text-left whitespace-nowrap"
+          : "admin-nav-btn flex items-center gap-gutter-sm px-3.5 py-2.5 text-surface-container-high hover:text-surface font-label text-label-md uppercase tracking-widest text-left whitespace-nowrap";
+      });
+    }
+
+    function renderAdminProducts() {
+      document.getElementById("admin-product-rows").innerHTML = ADMIN_PRODUCTS.map((p, idx) => `
+        <tr>
+          <td class="p-gutter-md flex items-center gap-gutter-sm">
+            <img src="${p.image}" alt="${p.name}" class="w-10 h-12 object-cover bg-surface-container-low">
+            <span class="font-title text-title-md text-on-surface">${p.name}</span>
+          </td>
+          <td class="p-gutter-md font-body text-body-md text-on-surface-variant">${p.category}</td>
+          <td class="p-gutter-md font-mono text-mono-md tabular-nums">GH&#8373; ${p.price.toLocaleString("en-US")}</td>
+          <td class="p-gutter-md font-mono text-mono-sm ${p.stock === 0 ? "text-error" : p.stock <= 3 ? "text-secondary" : "text-primary"}">
+            ${p.stock === 0 ? "Out of Stock" : p.stock + " units"}
+          </td>
+          <td class="p-gutter-md">
+            <input type="checkbox" ${p.showroom ? "checked" : ""} onchange="ADMIN_PRODUCTS[${idx}].showroom = this.checked; renderShowroomList();" aria-label="Feature ${p.name} in 3D showroom" class="text-primary focus:ring-primary">
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function renderShowroomList() {
+      const featured = ADMIN_PRODUCTS.filter((p) => p.showroom);
+      document.getElementById("admin-showroom-list").innerHTML = featured.map((p, i) => `
+        <div class="flex items-center justify-between p-gutter-md bg-surface-container-low border border-outline-variant">
+          <div class="flex items-center gap-gutter-md">
+            <span class="font-mono text-mono-md text-primary">0${i + 1}</span>
+            <img src="${p.image}" alt="${p.name}" class="w-10 h-12 object-cover">
+            <div>
+              <p class="font-headline text-title-md text-on-surface">${p.name}</p>
+              <p class="font-mono text-mono-sm text-on-surface-variant">GH&#8373; ${p.price.toLocaleString("en-US")}</p>
+            </div>
+          </div>
+          <span class="px-3 py-1 bg-primary-container text-on-primary-container font-label text-label-md uppercase">Live in 3D Carousel</span>
+        </div>
+      `).join("");
+    }
+
+    function openAddProductModal() {
+      document.getElementById("add-product-modal").showModal();
+    }
+
+    function saveNewProduct() {
+      const name = document.getElementById("new-prod-name").value.trim() || "Emerald Silk Wrap Dress";
+      const category = document.getElementById("new-prod-cat").value;
+      const price = Number(document.getElementById("new-prod-price").value) || 4500;
+      ADMIN_PRODUCTS.unshift({ name, category, price, stock: 6, showroom: false, image: "https://lh3.googleusercontent.com/aida/ALJJyrCjqBtqBAmEzY_mjTlM_kPNKMjl8iEsqifpMeI07k0S3jxk1MJXNtRILirsHT8IV0qP4IvPMYH8h7mzAQ4d4w1tdAeKWqd78pfKbut2aCdpzvtYQrWNa8EMU2WPqX1oM_cvQ2EwWF87FAEZ5aaAQuvhtOTssxD-ucmbW4OcHof-n-SpkEdhXZp1gsxZIXQyB2O2Mv_CFymsxNk7-GCN-z0mqAqJqv8BbZxHBRL6bFON-WST9W5G69LBs-WbEg" });
+      renderAdminProducts();
+      document.getElementById("add-product-modal").close();
+      switchAdminTab("products");
+    }
+
+    renderAdminProducts();
+    renderShowroomList();
+  </script>
+
+
+</body></html>

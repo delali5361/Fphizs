@@ -1,0 +1,393 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verdant Atelier — Checkout &amp; Paystack Payment</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bb68c5e89676a081===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-green': '#046A38',
+        'pure-white': '#FFFFFF',
+        'soft-ivory': '#F9F7F2',
+        'dark-charcoal': '#1C1E1D',
+        'subtle-gold': '#C5A059',
+        'primary': '#046A38',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E9F4E7',
+        'on-primary-container': '#00210D',
+        'secondary': '#775A19',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEFD7',
+        'on-secondary-container': '#261900',
+        'accent': '#C5A059',
+        'on-accent': '#1C1E1D',
+        'surface': '#FFFFFF',
+        'on-surface': '#1C1E1D',
+        'surface-container-low': '#F9F7F2',
+        'surface-container': '#F1F1EF',
+        'surface-container-high': '#E2E3E0',
+        'on-surface-variant': '#454746',
+        'outline': '#767776',
+        'outline-variant': '#E2E3E0',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#046A38',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Alata"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Alata"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.015em', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.01em', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.01em', fontWeight: '500' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.005em', fontWeight: '500' }],
+        'headline-md': ['26px', { lineHeight: '32px', fontWeight: '500' }],
+        'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.08em', fontWeight: '400' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '0.1em', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '20px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '420ms',
+        'surface-exit': '240ms',
+        'garment-hover': '500ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'garment-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+        'garment-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,400..700;1,5..1200,400..600&amp;family=Alata&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-screen flex flex-col">
+    <!-- Focused Task-Flow Header -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1440px] mx-auto px-gutter-md lg:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+        <a href="../product-catalogue/ProductCatalogue.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md uppercase text-on-surface-variant hover:text-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span>Continue Shopping</span>
+        </a>
+
+        <a href="../maison-homepage/MaisonHomepage.html" class="flex items-center gap-gutter-sm">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-primary">
+            <path d="M12 2L20 12L12 22L4 12L12 2Z" stroke="currentColor" stroke-width="1.5"></path>
+            <path d="M12 6.5L16.5 12L12 17.5L7.5 12L12 6.5Z" fill="currentColor"></path>
+          </svg>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm uppercase tracking-wide text-on-surface">Verdant Atelier</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-xs text-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase hidden sm:inline">Secured by Paystack</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 bg-surface-container-low py-section-md">
+      <div class="max-w-[1440px] mx-auto px-gutter-md lg:px-page-margin">
+
+        <!-- Checkout Form View -->
+        <div id="checkout-form-view" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Left: Client Delivery & Ghanaian Payment Selection (7 cols) -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="bg-surface border border-outline-variant p-gutter-lg lg:p-gutter-xl">
+              <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-md mb-gutter-lg">
+                <div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-primary">Step 01</span>
+                  <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Client &amp; Delivery Details</h1>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">Guest Checkout Enabled</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div>
+                  <label for="cust-name" class="font-label text-label-md uppercase text-on-surface-variant block mb-gutter-xs">Full Name</label>
+                  <input id="cust-name" type="text" value="Abena Mensah-Bonsu" class="w-full bg-surface border border-outline-variant px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                </div>
+                <div>
+                  <label for="cust-phone" class="font-label text-label-md uppercase text-on-surface-variant block mb-gutter-xs">Phone (WhatsApp / MoMo)</label>
+                  <input id="cust-phone" type="tel" value="+233 24 812 9044" class="w-full bg-surface border border-outline-variant px-3.5 py-2.5 font-mono text-mono-md text-on-surface focus:border-primary focus:ring-0">
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="cust-email" class="font-label text-label-md uppercase text-on-surface-variant block mb-gutter-xs">Email Address</label>
+                  <input id="cust-email" type="email" value="abena.mensah@atelierclient.gh" class="w-full bg-surface border border-outline-variant px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="cust-address" class="font-label text-label-md uppercase text-on-surface-variant block mb-gutter-xs">Delivery Address (Accra / Nationwide)</label>
+                  <input id="cust-address" type="text" value="14 Patrice Lumumba Road, Airport Residential Area, Accra" class="w-full bg-surface border border-outline-variant px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="cust-notes" class="font-label text-label-md uppercase text-on-surface-variant block mb-gutter-xs">Delivery Instructions</label>
+                  <textarea id="cust-notes" rows="2" class="w-full bg-surface border border-outline-variant px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-0" placeholder="Gate code, concierge handoff, or preferred courier window...">Please call upon arrival at the main gate.</textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 02: Payment Method (Paystack / Mobile Money / Card) -->
+            <div class="bg-surface border border-outline-variant p-gutter-lg lg:p-gutter-xl">
+              <div class="border-b border-outline-variant pb-gutter-md mb-gutter-lg">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-primary">Step 02</span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Payment Method</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">
+                  All transactions are verified server-side via Paystack before order confirmation.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm mb-gutter-lg">
+                <label class="flex items-center justify-between p-gutter-md border border-primary bg-primary-container cursor-pointer">
+                  <div class="flex items-center gap-gutter-sm">
+                    <input type="radio" name="pay-method" value="momo" checked onchange="togglePayFields(&#39;momo&#39;)" class="text-primary focus:ring-primary">
+                    <div>
+                      <span class="font-title text-title-md text-on-surface block">Mobile Money (MTN MoMo / Telecel Cash / AT)</span>
+                      <span class="font-body text-body-sm text-on-surface-variant">Instant prompt sent to your handset via Paystack</span>
+                    </div>
+                  </div>
+                  <span class="font-mono text-mono-sm text-primary uppercase">Verified</span>
+                </label>
+
+                <label class="flex items-center justify-between p-gutter-md border border-outline-variant bg-surface cursor-pointer hover:border-primary">
+                  <div class="flex items-center gap-gutter-sm">
+                    <input type="radio" name="pay-method" value="card" onchange="togglePayFields(&#39;card&#39;)" class="text-primary focus:ring-primary">
+                    <div>
+                      <span class="font-title text-title-md text-on-surface block">Debit / Credit Card (Visa &amp; Mastercard)</span>
+                      <span class="font-body text-body-sm text-on-surface-variant">3D-Secure encrypted Paystack gateway</span>
+                    </div>
+                  </div>
+                  <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">credit_card</span>
+                </label>
+              </div>
+
+              <!-- MoMo Input -->
+              <div id="momo-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md p-gutter-md bg-surface-container-low border border-outline-variant">
+                <div>
+                  <label for="momo-network" class="font-label text-label-md uppercase text-on-surface-variant block mb-gutter-xs">Network Provider</label>
+                  <select id="momo-network" class="w-full bg-surface border border-outline-variant px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                    <option>MTN Mobile Money</option>
+                    <option>Telecel Cash</option>
+                    <option>AT Money</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="momo-number" class="font-label text-label-md uppercase text-on-surface-variant block mb-gutter-xs">Wallet Number</label>
+                  <input id="momo-number" type="tel" value="024 812 9044" class="w-full bg-surface border border-outline-variant px-3 py-2 font-mono text-mono-md text-on-surface focus:border-primary focus:ring-0">
+                </div>
+              </div>
+
+              <!-- Card Input -->
+              <div id="card-fields" hidden class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md p-gutter-md bg-surface-container-low border border-outline-variant">
+                <div class="sm:col-span-2">
+                  <label for="card-num" class="font-label text-label-md uppercase text-on-surface-variant block mb-gutter-xs">Card Number</label>
+                  <input id="card-num" type="text" placeholder="4532 •••• •••• 8910" class="w-full bg-surface border border-outline-variant px-3 py-2 font-mono text-mono-md text-on-surface focus:border-primary focus:ring-0">
+                </div>
+                <div>
+                  <label for="card-exp" class="font-label text-label-md uppercase text-on-surface-variant block mb-gutter-xs">Expiry</label>
+                  <input id="card-exp" type="text" placeholder="09/28" class="w-full bg-surface border border-outline-variant px-3 py-2 font-mono text-mono-md text-on-surface focus:border-primary focus:ring-0">
+                </div>
+                <div>
+                  <label for="card-cvv" class="font-label text-label-md uppercase text-on-surface-variant block mb-gutter-xs">CVV</label>
+                  <input id="card-cvv" type="password" placeholder="•••" class="w-full bg-surface border border-outline-variant px-3 py-2 font-mono text-mono-md text-on-surface focus:border-primary focus:ring-0">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Order Summary & Verification CTA (5 cols) -->
+          <aside class="lg:col-span-5 bg-surface border border-outline-variant p-gutter-lg lg:p-gutter-xl sticky top-28">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface border-b border-outline-variant pb-gutter-md mb-gutter-lg">
+              Order Summary
+            </h2>
+
+            <div id="checkout-items" class="flex flex-col gap-gutter-md pb-gutter-lg border-b border-outline-variant">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm py-gutter-lg border-b border-outline-variant">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-md text-on-surface-variant">Subtotal</span>
+                <span id="co-subtotal" class="font-mono text-mono-md text-on-surface tabular-nums">GH₵ 8,850</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-md text-on-surface-variant">Accra Express Courier</span>
+                <span id="co-delivery" class="font-mono text-mono-md text-primary tabular-nums">Complimentary</span>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+                <span class="font-title text-title-lg text-on-surface">Total Due</span>
+                <span id="co-total" class="font-mono text-headline-sm text-primary tabular-nums">GH₵ 8,850</span>
+              </div>
+            </div>
+
+            <div class="pt-gutter-lg flex flex-col gap-gutter-sm">
+              <button type="button" onclick="submitVerifiedPayment()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full py-4 bg-primary text-on-primary font-label text-label-lg uppercase tracking-widest hover:bg-on-primary-container transition-colors">
+                <span id="pay-btn-label" data-design-text-token="label-lg">Verify &amp; Pay GH₵ 8,850</span>
+              </button>
+              <p class="font-body text-body-sm text-on-surface-variant text-center">
+                Orders remain pending until Paystack server-side webhook verification succeeds.
+              </p>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Order Confirmation View (Hidden until verified) -->
+        <div id="confirmation-view" hidden class="max-w-2xl mx-auto bg-surface border border-outline-variant p-gutter-xl text-center">
+          <div class="w-12 h-12 rounded-full bg-primary-container text-primary flex items-center justify-center mx-auto mb-gutter-md">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">check_circle</span>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-primary tracking-widest">Payment Verified via Paystack</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface mt-gutter-xs mb-gutter-sm">
+            Thank You, Abena
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mb-gutter-lg">
+            Your order <span class="font-mono text-on-surface">VA-2026-8841</span> is confirmed and has entered atelier preparation for delivery to Airport Residential Area, Accra.
+          </p>
+
+          <div class="bg-surface-container-low border border-outline-variant p-gutter-lg text-left mb-gutter-lg">
+            <div class="flex items-center justify-between mb-gutter-sm">
+              <span class="font-label text-label-md uppercase text-on-surface-variant">Order Status</span>
+              <span class="px-2.5 py-1 bg-primary-container text-on-primary-container font-label text-label-md uppercase">Confirmed</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md uppercase text-on-surface-variant">Estimated Arrival</span>
+              <span class="font-mono text-mono-md text-on-surface">Tomorrow, 14:00 GMT</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-gutter-md">
+            <a href="../customer-account/CustomerAccount.html" class="px-8 py-3.5 bg-primary text-on-primary font-label text-label-lg uppercase tracking-widest hover:bg-on-primary-container">
+              Track Order
+            </a>
+            <a href="../maison-homepage/MaisonHomepage.html" class="px-8 py-3.5 border border-on-surface text-on-surface font-label text-label-lg uppercase tracking-widest hover:bg-surface-container-low">
+              Return to Boutique
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script data-stitch-original-script="e4b521d5dc95ee5e===../../images/dress_emerald_gown.jpg|||c41238cd34c6eefb===../../images/cat_shoes.jpg">
+    let items = [
+      { id: 0, name: "Sovereign Emerald Silk Gown", variant: "Size S • Emerald Green", price: 6400, qty: 1, image: "https://lh3.googleusercontent.com/aida/ALJJyrCjqBtqBAmEzY_mjTlM_kPNKMjl8iEsqifpMeI07k0S3jxk1MJXNtRILirsHT8IV0qP4IvPMYH8h7mzAQ4d4w1tdAeKWqd78pfKbut2aCdpzvtYQrWNa8EMU2WPqX1oM_cvQ2EwWF87FAEZ5aaAQuvhtOTssxD-ucmbW4OcHof-n-SpkEdhXZp1gsxZIXQyB2O2Mv_CFymsxNk7-GCN-z0mqAqJqv8BbZxHBRL6bFON-WST9W5G69LBs-WbEg" },
+      { id: 1, name: "Emerald Suede Slingbacks", variant: "EU 39 • Emerald Suede", price: 2450, qty: 1, image: "https://lh3.googleusercontent.com/aida/ALJJyrCGiyaI2icqu5G-gevgaQSMOBRrmuSFv0VDOD-x6BCaIeOcCZK_C9ODz96vNZRtpLJP1HruNcL8coaOopAPplb4zkxNkRD7aVD_0hM8rdmCSD8yh5rOR9jAbvW67GZ4SB0MMij4hiy1dqw6gLIzTkG62BqXEtUtqg3uAx4MYIQ2JFQng5ix9sQ9BZyVA1lYpCE5cUtZAP8u1mgvqyQb2XFu4e1nsXC8ZYO-QrIMVID3Kfg" }
+    ];
+
+    function formatGHC(num) {
+      return "GH\u20B5 " + num.toLocaleString("en-US");
+    }
+
+    function renderSummary() {
+      const container = document.getElementById("checkout-items");
+      container.innerHTML = items.map((item, idx) => `
+        <div class="flex gap-gutter-md items-start">
+          <img src="${item.image}" alt="${item.name}" class="w-16 h-20 object-cover bg-surface-container-low border border-outline-variant">
+          <div class="flex-1">
+            <h3 class="font-headline text-title-md text-on-surface">${item.name}</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">${item.variant}</p>
+            <div class="flex items-center justify-between mt-gutter-xs">
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" onclick="updateQty(${idx}, -1)" class="w-6 h-6 border border-outline-variant text-on-surface">-</button>
+                <span class="font-mono text-mono-sm tabular-nums px-1">${item.qty}</span>
+                <button type="button" onclick="updateQty(${idx}, 1)" class="w-6 h-6 border border-outline-variant text-on-surface">+</button>
+              </div>
+              <span class="font-mono text-mono-md text-primary tabular-nums">${formatGHC(item.price * item.qty)}</span>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      const subtotal = items.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const delivery = subtotal >= 5000 ? 0 : 120;
+      const total = subtotal + delivery;
+      document.getElementById("co-subtotal").textContent = formatGHC(subtotal);
+      document.getElementById("co-delivery").textContent = delivery === 0 ? "Complimentary" : formatGHC(delivery);
+      document.getElementById("co-total").textContent = formatGHC(total);
+      document.getElementById("pay-btn-label").textContent = "Verify & Pay " + formatGHC(total);
+    }
+
+    function updateQty(idx, delta) {
+      items[idx].qty = Math.max(1, items[idx].qty + delta);
+      renderSummary();
+    }
+
+    function togglePayFields(method) {
+      document.getElementById("momo-fields").hidden = method !== "momo";
+      document.getElementById("card-fields").hidden = method !== "card";
+    }
+
+    function submitVerifiedPayment() {
+      document.getElementById("checkout-form-view").hidden = true;
+      document.getElementById("confirmation-view").hidden = false;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    renderSummary();
+  </script>
+
+
+</body></html>

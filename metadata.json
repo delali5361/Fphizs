@@ -1,0 +1,6 @@
+{
+  "name": "Verdant Atelier",
+  "description": "Contemporary luxury fashion house and 3D couture showroom featuring curated dresses, footwear, timepieces, handbags, Paystack checkout, client order tracking, and administrator console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

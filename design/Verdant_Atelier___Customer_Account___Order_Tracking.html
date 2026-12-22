@@ -1,0 +1,314 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verdant Atelier — Customer Account &amp; Order Tracking</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bb68c5e89676a081===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-green': '#046A38',
+        'pure-white': '#FFFFFF',
+        'soft-ivory': '#F9F7F2',
+        'dark-charcoal': '#1C1E1D',
+        'subtle-gold': '#C5A059',
+        'primary': '#046A38',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E9F4E7',
+        'on-primary-container': '#00210D',
+        'secondary': '#775A19',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEFD7',
+        'on-secondary-container': '#261900',
+        'accent': '#C5A059',
+        'on-accent': '#1C1E1D',
+        'surface': '#FFFFFF',
+        'on-surface': '#1C1E1D',
+        'surface-container-low': '#F9F7F2',
+        'surface-container': '#F1F1EF',
+        'surface-container-high': '#E2E3E0',
+        'on-surface-variant': '#454746',
+        'outline': '#767776',
+        'outline-variant': '#E2E3E0',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#046A38',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Alata"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Alata"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.015em', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.01em', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.01em', fontWeight: '500' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.005em', fontWeight: '500' }],
+        'headline-md': ['26px', { lineHeight: '32px', fontWeight: '500' }],
+        'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.08em', fontWeight: '400' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '0.1em', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '20px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '420ms',
+        'surface-exit': '240ms',
+        'garment-hover': '500ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'garment-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+        'garment-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,400..700;1,5..1200,400..600&amp;family=Alata&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-screen flex flex-col">
+    <!-- Sticky Editorial Header (Shell Parity) -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1440px] mx-auto px-gutter-md lg:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="../maison-homepage/MaisonHomepage.html" class="flex items-center gap-gutter-sm group">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-primary">
+            <path d="M12 2L20 12L12 22L4 12L12 2Z" stroke="currentColor" stroke-width="1.5"></path>
+            <path d="M12 6.5L16.5 12L12 17.5L7.5 12L12 6.5Z" fill="currentColor"></path>
+          </svg>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm tracking-wide text-on-surface uppercase">Verdant Atelier</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-gutter-lg">
+          <a href="../maison-homepage/MaisonHomepage.html" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface hover:text-primary transition-colors">Home</a>
+          <a href="../product-catalogue/ProductCatalogue.html" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface hover:text-primary transition-colors">Shop</a>
+          <a href="../product-catalogue/ProductCatalogue.html" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface hover:text-primary transition-colors">Dresses</a>
+          <a href="../product-catalogue/ProductCatalogue.html" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface hover:text-primary transition-colors">Shoes</a>
+          <a href="../product-catalogue/ProductCatalogue.html" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface hover:text-primary transition-colors">Watches</a>
+          <a href="../product-catalogue/ProductCatalogue.html" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface hover:text-primary transition-colors">Bags</a>
+          <a href="../product-catalogue/ProductCatalogue.html" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface hover:text-primary transition-colors">Accessories</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../product-catalogue/ProductCatalogue.html" aria-label="Search boutique" class="inline-flex items-center justify-center w-10 h-10 bg-surface text-on-surface border border-transparent hover:border-outline-variant rounded-full hover:text-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+          </a>
+          <button type="button" onclick="switchAccountTab(&#39;wishlist&#39;)" aria-label="Wishlist" class="relative inline-flex items-center justify-center w-10 h-10 bg-surface text-on-surface border border-transparent hover:border-outline-variant rounded-full hover:text-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+            <span class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-5 h-5 px-1 bg-accent text-on-accent rounded-full font-mono text-mono-sm tabular-nums">2</span>
+          </button>
+          <a href="../checkout-flow/CheckoutFlow.html" aria-label="Shopping cart" class="relative inline-flex items-center justify-center w-10 h-10 bg-surface text-on-surface border border-transparent hover:border-outline-variant rounded-full hover:text-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+            <span class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-5 h-5 px-1 bg-primary text-on-primary rounded-full font-mono text-mono-sm tabular-nums">2</span>
+          </a>
+          <span aria-label="Customer account" class="hidden sm:inline-flex items-center justify-center w-10 h-10 bg-primary-container text-primary rounded-full">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 bg-surface-container-low py-section-md">
+      <div class="max-w-[1440px] mx-auto px-gutter-md lg:px-page-margin">
+        <!-- Client Identity Header -->
+        <div class="bg-surface border border-outline-variant p-gutter-lg lg:p-gutter-xl mb-gutter-xl flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+          <div>
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-primary tracking-widest">Private Client Profile</span>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface mt-gutter-xs">
+              Welcome back, Abena Mensah-Bonsu
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              abena.mensah@atelierclient.gh • Accra Tier Member
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-gutter-sm">
+            <button type="button" onclick="switchAccountTab(&#39;orders&#39;)" class="acct-tab px-5 py-2.5 bg-primary text-on-primary font-label text-label-md uppercase tracking-widest" data-tab="orders">Orders &amp; Tracking</button>
+            <button type="button" onclick="switchAccountTab(&#39;wishlist&#39;)" class="acct-tab px-5 py-2.5 bg-surface border border-outline-variant text-on-surface font-label text-label-md uppercase tracking-widest hover:border-primary" data-tab="wishlist">Wishlist</button>
+            <button type="button" onclick="switchAccountTab(&#39;profile&#39;)" class="acct-tab px-5 py-2.5 bg-surface border border-outline-variant text-on-surface font-label text-label-md uppercase tracking-widest hover:border-primary" data-tab="profile">Delivery &amp; Profile</button>
+          </div>
+        </div>
+
+        <!-- Tab 1: Orders & Live Tracking -->
+        <section id="tab-orders" class="flex flex-col gap-gutter-lg">
+          <!-- Active Order Tracking Card -->
+          <article class="bg-surface border border-outline-variant p-gutter-lg lg:p-gutter-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant mb-gutter-lg">
+              <div>
+                <span class="font-mono text-mono-sm text-primary uppercase">Active Order • VA-2026-8841</span>
+                <h2 class="font-headline text-headline-md text-on-surface">Sovereign Emerald Silk Gown &amp; 1 More</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Placed Dec 13, 2026 • Paid via MTN Mobile Money (Paystack)</p>
+              </div>
+              <div class="text-left sm:text-right">
+                <p class="font-mono text-headline-sm text-primary tabular-nums">GH₵ 8,850</p>
+                <span class="inline-block px-3 py-1 bg-primary-container text-on-primary-container font-label text-label-md uppercase">Out for Accra Courier</span>
+              </div>
+            </div>
+
+            <!-- 4-Step Tracking Progress -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+              <div class="p-gutter-md bg-primary-container border border-primary">
+                <span class="font-mono text-mono-sm text-primary">01 • Complete</span>
+                <p class="font-title text-title-md text-on-surface">Payment Verified</p>
+              </div>
+              <div class="p-gutter-md bg-primary-container border border-primary">
+                <span class="font-mono text-mono-sm text-primary">02 • Complete</span>
+                <p class="font-title text-title-md text-on-surface">Atelier Inspection</p>
+              </div>
+              <div class="p-gutter-md bg-primary-container border border-primary">
+                <span class="font-mono text-mono-sm text-primary">03 • In Progress</span>
+                <p class="font-title text-title-md text-on-surface">Courier Dispatched</p>
+              </div>
+              <div class="p-gutter-md bg-surface-container-low border border-outline-variant">
+                <span class="font-mono text-mono-sm text-on-surface-variant">04 • Pending</span>
+                <p class="font-title text-title-md text-on-surface-variant">Delivered</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Past Order -->
+          <article class="bg-surface border border-outline-variant p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div>
+              <span class="font-mono text-mono-sm text-on-surface-variant uppercase">VA-2026-7912 • Nov 04, 2026</span>
+              <h3 class="font-headline text-headline-sm text-on-surface">Sovereign Calfskin Top-Handle</h3>
+            </div>
+            <div class="flex items-center gap-gutter-lg">
+              <span class="font-mono text-mono-md text-on-surface tabular-nums">GH₵ 5,300</span>
+              <span class="px-3 py-1 bg-surface-container-low border border-outline-variant font-label text-label-md uppercase text-on-surface">Delivered</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Tab 2: Wishlist -->
+        <section id="tab-wishlist" hidden class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+          <article class="bg-surface border border-outline-variant flex flex-col justify-between">
+            <div>
+              <div class="aspect-[3/4] bg-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBHnd6JQpzvjUqo7sSp89-_lk6zcU3VkQlIpHV6ERqK3q6czkvq2mVVTkXSbrjMuqKI8ek0tmu3wu1lFKmJlAMRPE2u-i1Yx-BvdC1IWXqu0TRcd2PGwRFyVUcuwOrSmSPc44Zgj8q5Sw-_uu1jKZhyYZoPgX901REcPyfSjnjacFlGi2AgblYUOS01ldEI5fJoW5Fne4EIWKG9NTCAKqnN5-0zQSPm0oRniAVgoEvhN8jcsQ" alt="Atelier Emerald Chronometer" class="w-full h-full object-cover" data-stitch-original-src="4ecf28820ee866cd===../../images/cat_watches.jpg">
+              </div>
+              <div class="p-gutter-md">
+                <h3 class="font-headline text-headline-sm text-on-surface">Atelier Emerald Chronometer</h3>
+                <p class="font-mono text-mono-md text-primary tabular-nums mt-gutter-xs">GH₵ 11,200</p>
+              </div>
+            </div>
+            <div class="p-gutter-md pt-0">
+              <a href="../checkout-flow/CheckoutFlow.html" class="block w-full py-2.5 bg-primary text-on-primary text-center font-label text-label-md uppercase tracking-widest">Move to Bag</a>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-outline-variant flex flex-col justify-between">
+            <div>
+              <div class="aspect-[3/4] bg-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBq13LAYkhjbqxpB_pJ_jkDlgvTODgMSnn5ApefwYXWFwwr7If7eSzW41U7fX2vgH4qTZYEYebUqa11MAabiHBsUFJjnshxrxJxQI5JvRN4tZsVg_5cMXYT6IhhpvrL2SH72xYBYMBv6XbF4a4rydhuYWOOVuV47_jDtFlFpq11zfdXINYRVYmnLIbJjxXJTbqTC_XJJw6LEgzHL_QAvwlxqEUVOsK3BeZkrd_ky1IGm_NqUEFwhCGaMw" alt="Ivory Pleated Silk Midi" class="w-full h-full object-cover" data-stitch-original-src="2f0453d0611794d5===../../images/dress_ivory_midi.jpg">
+              </div>
+              <div class="p-gutter-md">
+                <h3 class="font-headline text-headline-sm text-on-surface">Ivory Pleated Silk Midi</h3>
+                <p class="font-mono text-mono-md text-primary tabular-nums mt-gutter-xs">GH₵ 4,200</p>
+              </div>
+            </div>
+            <div class="p-gutter-md pt-0">
+              <a href="../checkout-flow/CheckoutFlow.html" class="block w-full py-2.5 bg-primary text-on-primary text-center font-label text-label-md uppercase tracking-widest">Move to Bag</a>
+            </div>
+          </article>
+        </section>
+
+        <!-- Tab 3: Delivery & Profile -->
+        <section id="tab-profile" hidden class="bg-surface border border-outline-variant p-gutter-lg lg:p-gutter-xl max-w-2xl">
+          <h2 class="font-headline text-headline-md text-on-surface mb-gutter-lg">Saved Delivery Information</h2>
+          <div class="grid grid-cols-1 gap-gutter-md">
+            <div>
+              <label for="prof-name" class="font-label text-label-md uppercase text-on-surface-variant block mb-gutter-xs">Client Name</label>
+              <input id="prof-name" type="text" value="Abena Mensah-Bonsu" class="w-full bg-surface border border-outline-variant px-3.5 py-2.5 font-body text-body-md">
+            </div>
+            <div>
+              <label for="prof-addr" class="font-label text-label-md uppercase text-on-surface-variant block mb-gutter-xs">Primary Address</label>
+              <input id="prof-addr" type="text" value="14 Patrice Lumumba Road, Airport Residential Area, Accra" class="w-full bg-surface border border-outline-variant px-3.5 py-2.5 font-body text-body-md">
+            </div>
+            <button type="button" onclick="alert(&#39;Profile saved&#39;)" class="self-start px-6 py-3 bg-primary text-on-primary font-label text-label-md uppercase tracking-widest">Save Changes</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Luxury Boutique Footer (Shell Parity) -->
+    <footer class="bg-on-surface text-surface py-section-md">
+      <div class="max-w-[1440px] mx-auto px-gutter-md lg:px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm uppercase tracking-wide text-surface">Verdant Atelier</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-surface-container-high">© 2026 Verdant Atelier • Accra &amp; Paris</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function switchAccountTab(tab) {
+      ["orders", "wishlist", "profile"].forEach((t) => {
+        document.getElementById("tab-" + t).hidden = t !== tab;
+      });
+      document.querySelectorAll(".acct-tab").forEach((btn) => {
+        const active = btn.dataset.tab === tab;
+        btn.className = active
+          ? "acct-tab px-5 py-2.5 bg-primary text-on-primary font-label text-label-md uppercase tracking-widest"
+          : "acct-tab px-5 py-2.5 bg-surface border border-outline-variant text-on-surface font-label text-label-md uppercase tracking-widest hover:border-primary";
+      });
+    }
+  </script>
+
+
+</body></html>
